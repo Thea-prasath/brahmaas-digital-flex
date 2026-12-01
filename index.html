@@ -215,6 +215,13 @@ section{padding-block:3.6rem}
 .gal figure:hover img{transform:scale(1.05)}
 .gal figcaption{position:absolute;inset:auto 0 0 0;padding:2.2rem .95rem .9rem;color:#fff;font-weight:600;font-size:.92rem;line-height:1.3;background:linear-gradient(180deg,transparent,rgba(8,11,18,.82))}
 .gal figcaption small{display:block;font-weight:400;font-size:.78rem;color:#c2cadb;margin-top:.2rem}
+.mock{display:grid;gap:1.1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){.mock{grid-template-columns:1fr}}
+.mock figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:transform .25s cubic-bezier(.22,.8,.3,1),box-shadow .25s}
+.mock figure:hover{transform:translateY(-4px);box-shadow:var(--shadow-l)}
+.mock svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.mock figcaption{padding:.85rem 1.1rem 1rem;font-family:var(--dsp);font-weight:700;font-size:1.02rem}
+.mock figcaption small{display:block;font-family:var(--ui);font-weight:400;font-size:.84rem;color:var(--fg-2);margin-top:.15rem}
 
 /* ---------- rate sheet ---------- */
 .sheetwrap{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -427,6 +434,146 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
     <a href="#rates" data-jump="card" style="--cc:var(--c3);--cs:var(--c3s)"><span class="ph"><img src="img/cards.webp" srcset="img/cards.webp 800w, img/cards@2x.webp 1600w" sizes="(max-width:560px) 100vw, (max-width:1100px) 50vw, 300px" alt="Premium black visiting card" width="800" height="600" loading="lazy" decoding="async"><span class="tile"><svg class="ic"><use href="#i-card"/></svg></span></span><span class="bd"><h3>Visiting Cards</h3><p>Classy, matt, synthetic and linen special card — single or two side.</p><span class="ft"><span class="from" data-from="card"></span><svg class="ic go"><use href="#i-go"/></svg></span></span></a>
     <a href="#rates" data-jump="notice" style="--cc:var(--c4);--cs:var(--c4s)"><span class="ph"><img src="img/posters.webp" srcset="img/posters.webp 800w, img/posters@2x.webp 1600w" sizes="(max-width:560px) 100vw, (max-width:1100px) 50vw, 300px" alt="Wall covered in colourful printed posters" width="800" height="600" loading="lazy" decoding="async"><span class="tile"><svg class="ic"><use href="#i-doc"/></svg></span></span><span class="bd"><h3>Notices &amp; Posters</h3><p>Multicolour and single colour notices, and multicolour wall posters.</p><span class="ft"><span class="from" data-from="notice"></span><svg class="ic go"><use href="#i-go"/></svg></span></span></a>
   </nav>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="shead">
+    <span class="kick"><svg class="ic"><use href="#i-bolt"/></svg> Made at Brahmaas</span>
+    <h2>Your name, printed to stand out</h2>
+    <p>Sample designs from our shop. Send your matter on WhatsApp and we design it for you.</p>
+  </div>
+  <div class="mock">
+
+    <figure>
+      <svg viewBox="0 0 800 600" role="img" aria-label="Sample visiting card design with the Brahmaas logo">
+        <defs>
+          <linearGradient id="vc-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e6e1"/><stop offset="1" stop-color="#cfcac3"/></linearGradient>
+          <radialGradient id="vc-light" cx=".3" cy=".2" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="vc-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2435"/><stop offset="1" stop-color="#0b0f18"/></linearGradient>
+          <linearGradient id="vc-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <filter id="vc-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2a2118" flood-opacity=".35"/></filter>
+        </defs>
+        <rect width="800" height="600" fill="url(#vc-bg)"/>
+        <rect width="800" height="600" fill="url(#vc-light)"/>
+        <g transform="translate(268 250) rotate(-9)" filter="url(#vc-sh)">
+          <rect x="-240" y="-140" width="420" height="240" rx="10" fill="url(#vc-dark)"/>
+          <rect x="-240" y="-140" width="420" height="240" rx="10" fill="url(#vc-sheen)"/>
+          <g font-family="Outfit, 'Plus Jakarta Sans', sans-serif" fill="#fff">
+            <text x="-205" y="-82" font-size="22" font-weight="700">Brahmaas Digital Flex</text>
+            <text x="-205" y="-58" font-size="12" fill="#99a3b4" letter-spacing="2.4">FLEX · LED BOARDS · CARDS · NOTICES</text>
+            <text x="-205" y="2" font-size="16" font-weight="600" id="mkph1">+91 70103 59186</text>
+            <text x="-205" y="28" font-size="13" fill="#c2cadb">166 Mahendran Tower, 1st Floor</text>
+            <text x="-205" y="48" font-size="13" fill="#c2cadb">5 Corner, Dharapuram – 638656</text>
+          </g>
+          <g transform="translate(-240 92)"><rect width="105" height="8" fill="#00a9c6"/><rect x="105" width="105" height="8" fill="#d6246b"/><rect x="210" width="105" height="8" fill="#f2b705"/><rect x="315" width="105" height="8" fill="#5b6270"/></g>
+        </g>
+        <g transform="translate(515 352) rotate(7)" filter="url(#vc-sh)">
+          <rect x="-210" y="-120" width="420" height="240" rx="10" fill="#fbfaf7"/>
+          <image href="img/wordmark.webp" x="-160" y="-78" width="320" height="87.4" preserveAspectRatio="xMidYMid meet"/>
+          <text x="0" y="42" text-anchor="middle" font-family="Outfit, sans-serif" font-size="17" font-weight="700" letter-spacing="9" fill="#1a2435">DIGITAL FLEX</text>
+          <text x="0" y="70" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" letter-spacing="3" fill="#8d95a3">DHARAPURAM</text>
+          <g transform="translate(-210 112)"><rect width="105" height="8" fill="#00a9c6"/><rect x="105" width="105" height="8" fill="#d6246b"/><rect x="210" width="105" height="8" fill="#f2b705"/><rect x="315" width="105" height="8" fill="#1b2230"/></g>
+        </g>
+      </svg>
+      <figcaption>Visiting cards<small>Matt, synthetic or linen, single or two side</small></figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 800 600" role="img" aria-label="Sample shop flex banner design on a building front">
+        <defs>
+          <linearGradient id="fx-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb6d8"/><stop offset="1" stop-color="#d9e8f0"/></linearGradient>
+          <linearGradient id="fx-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7dccb"/><stop offset="1" stop-color="#cbbca5"/></linearGradient>
+          <linearGradient id="fx-ban" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1f3a"/><stop offset=".55" stop-color="#123a5c"/><stop offset="1" stop-color="#0e6f86"/></linearGradient>
+          <radialGradient id="fx-glow" cx=".85" cy=".2" r=".6"><stop offset="0" stop-color="#d6246b" stop-opacity=".55"/><stop offset="1" stop-color="#d6246b" stop-opacity="0"/></radialGradient>
+          <filter id="fx-sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#3b2f22" flood-opacity=".35"/></filter>
+        </defs>
+        <rect width="800" height="600" fill="url(#fx-sky)"/>
+        <rect x="40" y="90" width="720" height="510" fill="url(#fx-wall)"/>
+        <g fill="#b9a88f" opacity=".55"><rect x="40" y="150" width="720" height="3"/><rect x="40" y="420" width="720" height="3"/></g>
+        <rect x="80" y="430" width="640" height="170" fill="#3a3f48"/>
+        <g stroke="#2c3038" stroke-width="3">
+          <line x1="80" y1="455" x2="720" y2="455"/><line x1="80" y1="480" x2="720" y2="480"/><line x1="80" y1="505" x2="720" y2="505"/><line x1="80" y1="530" x2="720" y2="530"/><line x1="80" y1="555" x2="720" y2="555"/><line x1="80" y1="580" x2="720" y2="580"/>
+        </g>
+        <g filter="url(#fx-sh)">
+          <rect x="70" y="170" width="660" height="230" rx="4" fill="url(#fx-ban)"/>
+          <rect x="70" y="170" width="660" height="230" rx="4" fill="url(#fx-glow)"/>
+          <image href="img/wordmark.webp" x="100" y="196" width="300" height="82" preserveAspectRatio="xMinYMid meet"/>
+          <g font-family="Outfit, sans-serif">
+            <text x="106" y="304" font-size="19" font-weight="700" letter-spacing="8" fill="#fff">DIGITAL FLEX</text>
+            <text x="106" y="342" font-size="17" font-weight="600" fill="#9fe3f0">Star flex · Backlit · LED boards · Vinyl</text>
+            <text x="106" y="372" font-size="15" fill="#c2cadb">Visiting cards · Notices · Wall posters</text>
+            <rect x="490" y="300" width="214" height="74" rx="10" fill="#fff"/>
+            <text x="597" y="328" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="2" fill="#d6246b">CALL / WHATSAPP</text>
+            <text x="597" y="358" text-anchor="middle" font-size="21" font-weight="800" fill="#0f1420" id="mkph2">70103 59186</text>
+          </g>
+          <g transform="translate(70 392)"><rect width="165" height="8" fill="#00a9c6"/><rect x="165" width="165" height="8" fill="#d6246b"/><rect x="330" width="165" height="8" fill="#f2b705"/><rect x="495" width="165" height="8" fill="#1b2230"/></g>
+        </g>
+        <g fill="#8a7a63"><circle cx="82" cy="182" r="5"/><circle cx="718" cy="182" r="5"/><circle cx="82" cy="388" r="5"/><circle cx="718" cy="388" r="5"/></g>
+      </svg>
+      <figcaption>Shop flex<small>Any size, star flex or backlit</small></figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 800 600" role="img" aria-label="Sample glowing LED name board at night">
+        <defs>
+          <linearGradient id="ld-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070c"/><stop offset="1" stop-color="#111a2b"/></linearGradient>
+          <linearGradient id="ld-box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151b26"/><stop offset="1" stop-color="#0b0f18"/></linearGradient>
+          <radialGradient id="ld-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b5c" stop-opacity=".45"/><stop offset=".6" stop-color="#35c6dd" stop-opacity=".12"/><stop offset="1" stop-color="#35c6dd" stop-opacity="0"/></radialGradient>
+          <filter id="ld-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="ld-soft"><feGaussianBlur stdDeviation="14"/></filter>
+        </defs>
+        <rect width="800" height="600" fill="url(#ld-bg)"/>
+        <g filter="url(#ld-soft)" opacity=".7"><circle cx="90" cy="110" r="26" fill="#f2b705" opacity=".35"/><circle cx="700" cy="80" r="34" fill="#35c6dd" opacity=".3"/><circle cx="640" cy="520" r="40" fill="#d6246b" opacity=".25"/><circle cx="150" cy="500" r="30" fill="#7aa6ff" opacity=".25"/></g>
+        <ellipse cx="400" cy="270" rx="380" ry="200" fill="url(#ld-halo)"/>
+        <rect x="90" y="150" width="620" height="240" rx="16" fill="url(#ld-box)" stroke="#2b3546" stroke-width="4"/>
+        <g fill="#ffd9e0" filter="url(#ld-glow)">
+          <circle cx="112" cy="172" r="3.2"/><circle cx="688" cy="172" r="3.2"/><circle cx="112" cy="368" r="3.2"/><circle cx="688" cy="368" r="3.2"/>
+        </g>
+        <g filter="url(#ld-glow)">
+          <image href="img/wordmark.webp" x="190" y="178" width="420" height="115" preserveAspectRatio="xMidYMid meet"/>
+          <text x="400" y="340" text-anchor="middle" font-family="Outfit, sans-serif" font-size="30" font-weight="700" letter-spacing="14" fill="#bff4ff">DIGITAL FLEX</text>
+        </g>
+        <rect x="380" y="390" width="40" height="60" fill="#1b2230"/>
+        <rect x="0" y="540" width="800" height="60" fill="#0a0d14"/>
+        <ellipse cx="400" cy="548" rx="300" ry="18" fill="#ff3b5c" opacity=".12" filter="url(#ld-soft)"/>
+      </svg>
+      <figcaption>LED name board<small>Bright day and night, priced per sq ft</small></figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 800 600" role="img" aria-label="Sample multicolour notice and poster designs">
+        <defs>
+          <linearGradient id="nt-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe7ef"/><stop offset="1" stop-color="#b9c6d4"/></linearGradient>
+          <linearGradient id="nt-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6246b"/><stop offset="1" stop-color="#f2b705"/></linearGradient>
+          <linearGradient id="nt-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00a9c6"/><stop offset="1" stop-color="#1d4e89"/></linearGradient>
+          <filter id="nt-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1b2230" flood-opacity=".3"/></filter>
+        </defs>
+        <rect width="800" height="600" fill="url(#nt-bg)"/>
+        <g transform="translate(250 310) rotate(-10)" filter="url(#nt-sh)">
+          <rect x="-130" y="-180" width="260" height="360" rx="4" fill="#fff"/>
+          <rect x="-130" y="-180" width="260" height="130" fill="url(#nt-b)"/>
+          <text x="0" y="-116" text-anchor="middle" font-family="Outfit, sans-serif" font-size="34" font-weight="800" fill="#fff">GRAND</text>
+          <text x="0" y="-78" text-anchor="middle" font-family="Outfit, sans-serif" font-size="34" font-weight="800" fill="#f2b705">OPENING</text>
+          <g fill="#c9d1dc"><rect x="-100" y="-20" width="200" height="12" rx="6"/><rect x="-100" y="6" width="160" height="12" rx="6"/><rect x="-100" y="32" width="185" height="12" rx="6"/><rect x="-100" y="58" width="120" height="12" rx="6"/></g>
+          <rect x="-100" y="104" width="200" height="46" rx="8" fill="#0f1420"/>
+          <text x="0" y="134" text-anchor="middle" font-family="Outfit, sans-serif" font-size="17" font-weight="700" fill="#fff">ALL ARE WELCOME</text>
+        </g>
+        <g transform="translate(545 300) rotate(8)" filter="url(#nt-sh)">
+          <rect x="-130" y="-180" width="260" height="360" rx="4" fill="#fff"/>
+          <rect x="-130" y="-180" width="260" height="360" rx="4" fill="url(#nt-a)" opacity=".95"/>
+          <circle cx="70" cy="-110" r="58" fill="#fff" opacity=".18"/>
+          <text x="-104" y="-104" font-family="Outfit, sans-serif" font-size="46" font-weight="800" fill="#fff">MEGA</text>
+          <text x="-104" y="-56" font-family="Outfit, sans-serif" font-size="46" font-weight="800" fill="#0f1420">SALE</text>
+          <text x="-104" y="40" font-family="Outfit, sans-serif" font-size="78" font-weight="800" fill="#fff">50%</text>
+          <text x="-100" y="74" font-family="Outfit, sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#0f1420">OFF</text>
+          <g fill="#fff" opacity=".75"><rect x="-104" y="112" width="190" height="10" rx="5"/><rect x="-104" y="134" width="140" height="10" rx="5"/></g>
+        </g>
+        <g transform="translate(400 470)"><rect x="-82" y="-6" width="164" height="38" rx="19" fill="#0f1420"/><text x="0" y="19" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" letter-spacing="2" fill="#fff">SAMPLE DESIGN</text></g>
+      </svg>
+      <figcaption>Notices &amp; posters<small>Single or multicolour, 1,000 sheets</small></figcaption>
+    </figure>
+
+  </div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
@@ -944,7 +1091,7 @@ function setTxt(id,t){var e=document.getElementById(id);if(e)e.textContent=t}
 function findItem(re,uOnly){for(var ci=0;ci<DATA.length;ci++)for(var ii=0;ii<DATA[ci].items.length;ii++){var it=DATA[ci].items[ii];if(re.test(it.n)&&(!uOnly||it.u))return it}return null}
 // Shop details shown around the page follow the live data too.
 function paintShop(){
-  ["ph1","ph2","ph3","ph4"].forEach(function(i){setTxt(i,fmtPhone(WA))});
+  ["ph1","ph2","ph3","ph4","mkph1"].forEach(function(i){setTxt(i,fmtPhone(WA))});setTxt("mkph2",WA.slice(2,7)+" "+WA.slice(7));
   setTxt("disc1","₹"+DISC+" discount");setTxt("disc2","₹"+DISC+" OFF");
   var a=findItem(/banner/i,true),b=findItem(/star flex/i,true),c=DATA[0].items[0],cards=DATA.filter(function(g){return g.k==="card"})[0];
   if(a)setTxt("figA",rs(a.p));
