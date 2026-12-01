@@ -25,7 +25,7 @@ Call / WhatsApp: +91 70103 59186
 
 **Category:** Business  ·  **Tags:** printing, flex, price list
 **Contact email:** (your email)  ·  **Phone:** +91 70103 59186
-**Privacy policy URL:** https://thea-prasath.github.io/brahmaas-digital-flex/privacy.html
+**Privacy policy URL:** https://brammahsdigital.com/privacy.html
 
 ## Graphics (in this folder)
 - App icon: `play-icon-512.png` (512 × 512)
