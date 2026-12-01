@@ -193,16 +193,28 @@ section{padding-block:3.6rem}
 .shead h2{font-size:clamp(1.55rem,4vw,2.2rem);line-height:1.12}
 .shead p{color:var(--fg-2)}
 
-.idx{display:grid;gap:.7rem}
-.idx a{display:grid;grid-template-columns:46px minmax(0,1fr) minmax(0,1.05fr) auto 22px;gap:1.1rem;align-items:center;padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:12px;text-decoration:none;box-shadow:var(--shadow);transition:transform .25s cubic-bezier(.22,.8,.3,1),box-shadow .25s}
-.idx a:hover{transform:translateY(-3px);box-shadow:var(--shadow-l)}
-.idx a:hover .tile{transform:scale(1.08) rotate(-4deg)}
-.idx h3{font-size:1.12rem;font-weight:700}
-.idx p{color:var(--fg-2);font-size:.91rem}
+.idx{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.idx a{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--cc);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .25s cubic-bezier(.22,.8,.3,1),box-shadow .25s}
+.idx a:hover{transform:translateY(-4px);box-shadow:var(--shadow-l)}
+.idx .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sunk)}
+.idx .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,.8,.3,1)}
+.idx a:hover .ph img{transform:scale(1.06)}
+.idx .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,11,18,.65))}
+.idx .ph .tile{position:absolute;left:.85rem;bottom:.85rem;z-index:1;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.idx .bd{display:flex;flex-direction:column;gap:.45rem;padding:1rem 1.1rem 1.15rem;flex:1}
+.idx h3{font-size:1.1rem;font-weight:700}
+.idx p{color:var(--fg-2);font-size:.9rem;flex:1}
+.idx .ft{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.35rem}
 .idx .from{font-family:var(--num);font-variant-numeric:tabular-nums;font-weight:600;font-size:.88rem;color:var(--cc);white-space:nowrap;background:var(--cs);padding:.3rem .6rem;border-radius:99px}
 .idx .go{color:var(--cc);transition:transform .25s}
 .idx a:hover .go{transform:translateX(5px)}
-@media (max-width:860px){.idx a{grid-template-columns:46px minmax(0,1fr) 22px;gap:.35rem 1rem}.idx p,.idx .from{grid-column:2}.idx .from{justify-self:start;margin-top:.4rem}.idx .go{grid-row:1;grid-column:3}}
+.gal{display:grid;gap:1rem;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gal figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--sunk);box-shadow:var(--shadow)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,.8,.3,1)}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:2.2rem .95rem .9rem;color:#fff;font-weight:600;font-size:.92rem;line-height:1.3;background:linear-gradient(180deg,transparent,rgba(8,11,18,.82))}
+.gal figcaption small{display:block;font-weight:400;font-size:.78rem;color:#c2cadb;margin-top:.2rem}
 
 /* ---------- rate sheet ---------- */
 .sheetwrap{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -410,11 +422,25 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
     <p>Tap any card to jump straight to its rates.</p>
   </div>
   <nav class="idx">
-    <a href="#rates" data-jump="size" style="--cc:var(--c1);--cs:var(--c1s)"><span class="tile"><svg class="ic"><use href="#i-flex"/></svg></span><h3>Flex — Fixed Sizes</h3><p>Fifteen standard sizes from 3 × 2 ft up to 20 × 10 ft, priced per piece.</p><span class="from" data-from="size"></span><svg class="ic go"><use href="#i-go"/></svg></a>
-    <a href="#rates" data-jump="sqft" style="--cc:var(--c2);--cs:var(--c2s)"><span class="tile"><svg class="ic"><use href="#i-ruler"/></svg></span><h3>Flex, Sticker &amp; LED Board</h3><p>Star flex, backlit, LED board, vinyl sticker and first-quality banner, per sq ft.</p><span class="from" data-from="sqft"></span><svg class="ic go"><use href="#i-go"/></svg></a>
-    <a href="#rates" data-jump="card" style="--cc:var(--c3);--cs:var(--c3s)"><span class="tile"><svg class="ic"><use href="#i-card"/></svg></span><h3>Visiting Cards</h3><p>Classy, matt, synthetic and linen special card — single or two side.</p><span class="from" data-from="card"></span><svg class="ic go"><use href="#i-go"/></svg></a>
-    <a href="#rates" data-jump="notice" style="--cc:var(--c4);--cs:var(--c4s)"><span class="tile"><svg class="ic"><use href="#i-doc"/></svg></span><h3>Notices &amp; Posters</h3><p>Multicolour and single colour notices, and multicolour wall posters.</p><span class="from" data-from="notice"></span><svg class="ic go"><use href="#i-go"/></svg></a>
+    <a href="#rates" data-jump="size" style="--cc:var(--c1);--cs:var(--c1s)"><span class="ph"><img src="img/flex.webp" alt="Large-format flex printer running a banner" width="800" height="600" loading="lazy" decoding="async"><span class="tile"><svg class="ic"><use href="#i-flex"/></svg></span></span><span class="bd"><h3>Flex — Fixed Sizes</h3><p>Fifteen standard sizes from 3 × 2 ft up to 20 × 10 ft, priced per piece.</p><span class="ft"><span class="from" data-from="size"></span><svg class="ic go"><use href="#i-go"/></svg></span></span></a>
+    <a href="#rates" data-jump="sqft" style="--cc:var(--c2);--cs:var(--c2s)"><span class="ph"><img src="img/led.webp" alt="Glowing LED shop sign" width="800" height="600" loading="lazy" decoding="async"><span class="tile"><svg class="ic"><use href="#i-ruler"/></svg></span></span><span class="bd"><h3>Flex, Sticker &amp; LED Board</h3><p>Star flex, backlit, LED board, vinyl sticker and first-quality banner, per sq ft.</p><span class="ft"><span class="from" data-from="sqft"></span><svg class="ic go"><use href="#i-go"/></svg></span></span></a>
+    <a href="#rates" data-jump="card" style="--cc:var(--c3);--cs:var(--c3s)"><span class="ph"><img src="img/cards.webp" alt="Premium black visiting card" width="800" height="600" loading="lazy" decoding="async"><span class="tile"><svg class="ic"><use href="#i-card"/></svg></span></span><span class="bd"><h3>Visiting Cards</h3><p>Classy, matt, synthetic and linen special card — single or two side.</p><span class="ft"><span class="from" data-from="card"></span><svg class="ic go"><use href="#i-go"/></svg></span></span></a>
+    <a href="#rates" data-jump="notice" style="--cc:var(--c4);--cs:var(--c4s)"><span class="ph"><img src="img/posters.webp" alt="Wall covered in colourful printed posters" width="800" height="600" loading="lazy" decoding="async"><span class="tile"><svg class="ic"><use href="#i-doc"/></svg></span></span><span class="bd"><h3>Notices &amp; Posters</h3><p>Multicolour and single colour notices, and multicolour wall posters.</p><span class="ft"><span class="from" data-from="notice"></span><svg class="ic go"><use href="#i-go"/></svg></span></span></a>
   </nav>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="shead">
+    <span class="kick"><svg class="ic"><use href="#i-check"/></svg> Print quality</span>
+    <h2>Sharp colour, strong material, fixed on time</h2>
+    <p>Flex, stickers, cards and notices printed on proper machines and checked before they leave the shop.</p>
+  </div>
+  <div class="gal">
+    <figure><img src="img/roll.webp" alt="Wide flex roll printing on a large-format machine" width="800" height="600" loading="lazy" decoding="async"><figcaption>Large-format flex<small>Big sizes printed in one piece</small></figcaption></figure>
+    <figure><img src="img/colour.webp" alt="Colour chart checked under a magnifier" width="800" height="600" loading="lazy" decoding="async"><figcaption>Colour checked<small>Bright, true colours on every job</small></figcaption></figure>
+    <figure><img src="img/press.webp" alt="Printing press for notices and posters" width="800" height="600" loading="lazy" decoding="async"><figcaption>Notices in bulk<small>1,000 sheets, single or multicolour</small></figcaption></figure>
+    <figure><img src="img/outdoor.webp" alt="Outdoor hoarding board ready for a flex" width="800" height="600" loading="lazy" decoding="async"><figcaption>Ready for outdoors<small>Hoardings, shop boards and banners</small></figcaption></figure>
+  </div>
 </div></section>
 
 <div class="sheetwrap" id="rates">
