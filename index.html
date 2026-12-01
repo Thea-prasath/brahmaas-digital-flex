@@ -298,6 +298,18 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
 .sum small{display:block;font-size:.75rem;color:var(--fg-3)}
 .hint{color:var(--fg-2);font-size:.87rem}
 @media (max-width:620px){th:nth-child(2),td:nth-child(2){display:none}th,td{padding:.72rem .35rem}}
+.btn-q{background:transparent;border-color:var(--line);color:var(--fg)}
+.admbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.8rem 1rem;margin:0 0 1rem;border:1px solid var(--accent);background:var(--accent-soft);border-radius:12px;font-family:var(--ui);font-size:.92rem}
+.admbar b{color:var(--accent)}
+.admbar .msg{flex-basis:100%;margin:0;color:var(--fg-2)}
+.pin{width:6.5rem;max-width:100%;font:inherit;padding:.4rem .55rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.admov{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(8,11,18,.55);padding:1rem}
+.admbox{width:min(360px,100%);background:var(--surface);color:var(--fg);border-radius:14px;padding:1.4rem;box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--ui)}
+.admbox h3{margin:0 0 .3rem}.admbox p{margin:.2rem 0 .6rem;color:var(--fg-2);font-size:.9rem}
+.admbox label{display:block;font-size:.85rem;font-weight:600;margin:.7rem 0 .3rem}
+.admbox input{width:100%;box-sizing:border-box;font:inherit;padding:.65rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--fg)}
+.admbox .row{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem}
+.admbox .err{color:#c0392b;min-height:1.2em;margin:.6rem 0 0;font-size:.88rem}
 </style>
 
 </head>
@@ -397,6 +409,13 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
     <div class="wrap"><div class="chips" id="chips"></div></div>
   </div>
   <section style="padding-top:1.8rem"><div class="wrap">
+    <div class="admbar" id="admbar" hidden>
+      <span>Admin: <b id="admwho"></b></span>
+      <label>Offer discount ₹ <input class="pin" type="number" id="admdisc" min="0" max="100000" step="1"></label>
+      <button class="btn btn-p" type="button" id="admsave">Save prices</button>
+      <button class="btn btn-q" type="button" id="admout">Log out</button>
+      <p class="msg" id="admmsg">Change a price in the Fixed column, then tap Save prices.</p>
+    </div>
     <div id="list"></div>
   </div></section>
 </div>
@@ -460,7 +479,7 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
   </div>
   <div class="foot-note"><div class="wrap">
     <span>© 2026 Brahmaas Digital Flex</span>
-    <span class="kick">Rates subject to change · <a href="privacy.html">Privacy</a></span>
+    <span class="kick">Rates subject to change · <a href="privacy.html">Privacy</a><span id="admlinkwrap" hidden> · <a href="#admin" id="admlink">Admin</a></span></span>
   </div></div>
 </footer>
 
@@ -475,6 +494,19 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
       <button class="btn btn-wa" type="button" id="send"><svg class="ic"><use href="#i-chat"/></svg> Send order on WhatsApp</button>
     </div>
   </div>
+</div>
+
+<div class="admov" id="admov" hidden>
+  <form class="admbox" id="admform">
+    <h3>Admin login</h3>
+    <p>Only the shop's admin numbers can change prices.</p>
+    <label for="anum">Mobile number</label>
+    <input id="anum" type="tel" inputmode="tel" autocomplete="username" placeholder="+91 70103 59186" required>
+    <label for="apw">Password</label>
+    <input id="apw" type="password" autocomplete="current-password" required>
+    <p class="err" id="aerr" role="alert"></p>
+    <div class="row"><button class="btn btn-q" type="button" id="acancel">Cancel</button><button class="btn btn-p" type="submit" id="ago">Log in</button></div>
+  </form>
 </div>
 
 <script>
@@ -511,8 +543,38 @@ var DATA=[
 ];
 
 var cart={}, extra=[], filter="all";
-// Rates come only from DATA above; customers cannot change them. Clear rate edits saved by older versions.
+// Customers cannot change rates. Clear rate edits saved by older versions.
 try{for(var v=1;v<=6;v++)localStorage.removeItem("brahmaas-rates-v"+v)}catch(e){}
+
+// Live rates: kept in Firebase so the admin numbers can change them from the website or the app.
+// Anyone can read them; Firestore security rules allow writes only from the admin accounts.
+var FB={key:"AIzaSyD57qJgRhrek3WV0EGozYdD9d02T1-N7AM",project:"brahmaas-digital-flex"};
+var ADMINS=["917010359186","919159889998"];
+var LIVE="brahmaas-live-v1", AKEY="brahmaas-admin-v1", admin=null;
+function liveOn(){return !!(FB.key&&FB.project)}
+function fsUrl(){return "https://firestore.googleapis.com/v1/projects/"+FB.project+"/databases/(default)/documents/site/prices?key="+FB.key}
+function okPrice(v){return typeof v==="number"&&isFinite(v)&&v>=1&&v<=1000000}
+function applyLive(o){
+  if(!o||typeof o!=="object")return false;
+  var p=o.p||{};
+  DATA.forEach(function(g,ci){g.items.forEach(function(it,ii){var x=p[ci+"-"+ii];if(okPrice(x))it.p=Math.round(x)})});
+  if(typeof o.disc==="number"&&isFinite(o.disc)&&o.disc>=0&&o.disc<=100000)DISC=Math.round(o.disc);
+  return true;
+}
+function snapshot(){var p={};DATA.forEach(function(g,ci){g.items.forEach(function(it,ii){p[ci+"-"+ii]=it.p})});return{p:p,disc:DISC}}
+function numOf(v){return v?Number(v.integerValue!=null?v.integerValue:v.doubleValue):NaN}
+function fromDoc(d){
+  var f=(d&&d.fields)||{},m=(f.p&&f.p.mapValue&&f.p.mapValue.fields)||{},o={p:{}};
+  Object.keys(m).forEach(function(k){o.p[k]=numOf(m[k])});
+  if(f.disc)o.disc=numOf(f.disc);
+  return o;
+}
+function toDoc(o){
+  var m={};Object.keys(o.p).forEach(function(k){m[k]={integerValue:String(o.p[k])}});
+  return{fields:{p:{mapValue:{fields:m}},disc:{integerValue:String(o.disc)},at:{timestampValue:new Date().toISOString()}}};
+}
+function keepLive(o){try{localStorage.setItem(LIVE,JSON.stringify(o))}catch(e){}}
+if(liveOn()){try{applyLive(JSON.parse(localStorage.getItem(LIVE)))}catch(e){}}
 function id(ci,ii){return ci+"-"+ii}
 function base(ci,ii){return DATA[ci].items[ii].p}
 function offerOn(){return document.getElementById("offer").checked}
@@ -586,12 +648,19 @@ function draw(){
       td1.appendChild(bb);td1.appendChild(sp);
 
       var td2=document.createElement("td");
-      var w=document.createElement("span");w.className="was";
-      if(nw<b){w.textContent=rs(b)}else{w.style.textDecoration="none";w.textContent="—"}
-      td2.appendChild(w);
-
       var td3=document.createElement("td");
       var n2=document.createElement("span");n2.className="now"+(nw<b?" cut":"");n2.textContent=rs(nw);td3.appendChild(n2);
+      if(admin){
+        var pi=document.createElement("input");pi.type="number";pi.className="pin";pi.min="1";pi.max="1000000";pi.step="1";
+        pi.value=b;pi.setAttribute("aria-label","Fixed price for "+it.n);
+        pi.oninput=function(){var x=Number(pi.value);if(!okPrice(x))return;it.p=Math.round(x);var y=net(it,it.p);n2.textContent=rs(y);n2.className="now"+(y<it.p?" cut":"");admDirty()};
+        pi.onchange=function(){fillMaterials();drawCart();fromPrices()};
+        td2.appendChild(pi);
+      }else{
+        var w=document.createElement("span");w.className="was";
+        if(nw<b){w.textContent=rs(b)}else{w.style.textDecoration="none";w.textContent="—"}
+        td2.appendChild(w);
+      }
       if(it.u){var u=document.createElement("span");u.className="unit";u.textContent="per sq ft";td3.appendChild(u)}
 
       var td4=document.createElement("td");
@@ -745,8 +814,69 @@ try{
   }
 }catch(e){}
 
+function redraw(){draw();fillMaterials();drawCart();fromPrices()}
+function loadLive(){
+  if(!liveOn())return;
+  fetch(fsUrl(),{cache:"no-store"}).then(function(r){if(r.status===404)return null;if(!r.ok)throw r.status;return r.json()})
+  .then(function(d){if(!d||dirty)return;var o=fromDoc(d);if(applyLive(o)){keepLive(snapshot());redraw()}})
+  .catch(function(){});
+}
+
+var admov=document.getElementById("admov"), aerr=document.getElementById("aerr");
+function admMsg(t){document.getElementById("admmsg").textContent=t}
+var dirty=false;
+function admDirty(){dirty=true;admMsg("Not saved yet. Tap Save prices.")}
+function digits(s){var d=String(s||"").replace(/\D/g,"");if(d.length===10)d="91"+d;return d}
+function showAdmin(){
+  var on=!!admin;
+  document.getElementById("admbar").hidden=!on;
+  if(on){
+    document.getElementById("admwho").textContent="+"+admin.num.slice(0,2)+" "+admin.num.slice(2);
+    document.getElementById("admdisc").value=DISC;
+  }
+  redraw();
+}
+function openLogin(){if(!liveOn())return;if(admin){document.getElementById("rates").scrollIntoView({behavior:"smooth"});return}aerr.textContent="";admov.hidden=false;document.getElementById("anum").focus()}
+document.getElementById("admlink").onclick=function(e){e.preventDefault();openLogin()};
+document.getElementById("acancel").onclick=function(){admov.hidden=true};
+document.getElementById("admform").onsubmit=function(e){
+  e.preventDefault();
+  var n=digits(document.getElementById("anum").value), pw=document.getElementById("apw").value, go=document.getElementById("ago");
+  if(ADMINS.indexOf(n)<0){aerr.textContent="This number does not have admin access.";return}
+  go.disabled=true;aerr.textContent="Checking…";
+  fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({email:n+"@admin.brammahsdigital.com",password:pw,returnSecureToken:true})})
+  .then(function(r){if(!r.ok)throw "Wrong number or password.";return r.json()})
+  .then(function(j){
+    admin={num:n,token:j.idToken,exp:Date.now()+((Number(j.expiresIn)||3600)-60)*1000};
+    try{sessionStorage.setItem(AKEY,JSON.stringify(admin))}catch(e){}
+    document.getElementById("apw").value="";aerr.textContent="";admov.hidden=true;
+    showAdmin();document.getElementById("rates").scrollIntoView({behavior:"smooth"});
+  })
+  .catch(function(m){aerr.textContent=typeof m==="string"?m:"Could not reach the server. Check the internet and try again."})
+  .then(function(){go.disabled=false});
+};
+document.getElementById("admdisc").oninput=function(){var x=Number(this.value);if(isFinite(x)&&x>=0&&x<=100000){DISC=Math.round(x);draw();fillMaterials();drawCart();fromPrices();admDirty()}};
+function logout(){admin=null;try{sessionStorage.removeItem(AKEY)}catch(e){}location.reload()}
+document.getElementById("admout").onclick=logout;
+document.getElementById("admsave").onclick=function(){
+  if(!admin||Date.now()>admin.exp){admMsg("Login expired. Log out and log in again.");return}
+  var o=snapshot(), btn=this;btn.disabled=true;admMsg("Saving…");
+  fetch(fsUrl(),{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+admin.token},body:JSON.stringify(toDoc(o))})
+  .then(function(r){if(!r.ok)throw r.status;keepLive(o);dirty=false;admMsg("Saved. Customers on the website and the app now see these prices.")})
+  .catch(function(c){admMsg(c===401||c===403?"Not allowed. Log out and log in again.":"Could not save. Check the internet and try again.")})
+  .then(function(){btn.disabled=false});
+};
+if(liveOn()){
+  document.getElementById("admlinkwrap").hidden=false;
+  try{var a=JSON.parse(sessionStorage.getItem(AKEY));if(a&&a.token&&a.exp>Date.now()&&ADMINS.indexOf(a.num)>-1)admin=a}catch(e){}
+}
+
 cart["2-0"]=1;cart["0-4"]=1;
 buildFixed();drawChips();draw();fillMaterials();drawCart();fromPrices();
+if(admin)showAdmin();
+loadLive();
+if(location.hash==="#admin")openLogin();
 if("serviceWorker" in navigator&&window.isSecureContext&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){
   window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 }

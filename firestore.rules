@@ -1,0 +1,21 @@
+rules_version = '2';
+// Paste into Firebase console > Firestore Database > Rules.
+// Anyone can read the price list; only the two admin numbers can change it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /site/prices {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email in [
+          '917010359186@admin.brammahsdigital.com',
+          '919159889998@admin.brammahsdigital.com'
+        ]
+        && request.resource.data.keys().hasOnly(['p', 'disc', 'at'])
+        && request.resource.data.p is map
+        && request.resource.data.disc is int;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
