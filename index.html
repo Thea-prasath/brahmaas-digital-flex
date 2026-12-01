@@ -9,7 +9,7 @@
 <meta property="og:description" content="Flex, visiting cards, LED boards and notices. Priced by size, with a straight Rs.50 discount on every fixed rate.">
 <meta property="og:type" content="website">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+html{scroll-padding-top:60px}html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Brahmaas Digital Flex</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
@@ -73,7 +73,7 @@ html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 
 *{box-sizing:border-box}
 body{
-  margin:0;color:var(--fg);font-family:var(--ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:7.5rem;
+  margin:0;color:var(--fg);font-family:var(--ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
   background:
     radial-gradient(900px 520px at 8% 2%, color-mix(in srgb, var(--c1) 13%, transparent), transparent 62%),
     radial-gradient(820px 520px at 96% 16%, color-mix(in srgb, var(--c2) 11%, transparent), transparent 62%),
@@ -106,8 +106,24 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){.r,.f,.stamp,.hr,.glow{animation:none!important}}
 
 /* ---------- utility ---------- */
-.util{background:var(--ink);color:var(--on-ink-2)}
-.util .wrap{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding-block:.6rem;flex-wrap:wrap}
+.util{background:var(--ink);color:var(--on-ink-2);position:sticky;top:env(safe-area-inset-top,0px);z-index:40;transition:box-shadow .25s}
+.util.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.util .wrap{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding-block:.45rem;flex-wrap:nowrap;min-height:46px}
+.util .r2{margin-left:auto}
+.mini{display:none;align-items:center;gap:.55rem;text-decoration:none;color:#fff;min-width:0}
+.mini img{height:28px;width:auto;display:block}
+.mini span{font-family:var(--dsp);font-weight:700;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
+.util.scrolled .mini{display:inline-flex;animation:fade .3s ease both}
+.util.scrolled .l{display:none}
+.cartbtn{display:inline-flex;align-items:center;gap:.45rem;flex:0 0 auto;font-family:var(--ui);font-weight:600;font-size:.88rem;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:.32rem .75rem .32rem .6rem;cursor:pointer;transition:background .2s}
+.cartbtn:hover,.cartbtn[aria-expanded=true]{background:rgba(255,255,255,.16)}
+.cartbtn .ic{color:#fff}
+.cb-n{min-width:1.3rem;height:1.3rem;padding:0 .32rem;border-radius:99px;background:#d6246b;color:#fff;font-family:var(--num);font-weight:700;font-size:.72rem;line-height:1.3rem;text-align:center}
+.cb-t{font-family:var(--num);font-variant-numeric:tabular-nums}
+.cartbtn.bump{animation:bump .45s ease}
+@keyframes bump{40%{transform:scale(1.14)}}
+@media (max-width:560px){.util .wrap .l{display:none}.util .mini span{display:none}.util .wrap{gap:.6rem}.cb-t{display:none}}
+.util b{white-space:nowrap}
 .util .l,.util .r2{display:inline-flex;align-items:center;gap:.5rem}
 .util .ic{color:var(--c1)}
 .util b{color:#fff;font-weight:600;user-select:all;font-family:var(--num);font-variant-numeric:tabular-nums;letter-spacing:.01em}
@@ -191,7 +207,7 @@ section{padding-block:3.6rem}
 
 /* ---------- rate sheet ---------- */
 .sheetwrap{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.toolbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--surface);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+.toolbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--barh,0px));z-index:30;background:var(--surface);border-bottom:1px solid var(--line);transition:box-shadow .25s}
 .toolbar.stuck{box-shadow:0 8px 24px rgba(15,20,32,.1)}
 .toolbar .wrap{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding-block:.7rem}
 .fieldwrap{flex:1 1 200px;min-width:0;display:flex;align-items:center;gap:.55rem;border:1px solid var(--line);border-radius:10px;padding:.1rem .75rem;background:var(--paper);transition:border-color .2s,box-shadow .2s}
@@ -279,11 +295,12 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
 .foot-note .wrap{padding-block:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.79rem;align-items:center}
 
 /* ---------- tray ---------- */
-.tray{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--surface);box-shadow:0 -10px 40px rgba(15,20,32,.16);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tray{position:fixed;top:calc(env(safe-area-inset-top,0px) + var(--barh,46px) + 8px);right:12px;width:min(400px,calc(100vw - 24px));max-height:calc(100vh - var(--barh,46px) - 32px);overflow:auto;z-index:45;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px rgba(15,20,32,.35);animation:fade .2s ease both}
+.tray .x{border:0;background:transparent;color:var(--fg-2);font-size:1.4rem;line-height:1;cursor:pointer;padding:0 .2rem}
 .tray .cmyk{border-radius:0}
 .tray .wrap{padding-block:.8rem;display:grid;gap:.5rem}
 .tray .hd{display:flex;align-items:center;justify-content:space-between;gap:.6rem;color:var(--fg-3)}
-.tray ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem;max-height:28vh;overflow-y:auto}
+.tray ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem;max-height:45vh;overflow-y:auto}
 .tray li{display:flex;gap:.9rem;align-items:center;justify-content:space-between;font-size:.91rem;animation:fade .35s ease both}
 .tray li em{font-style:normal;min-width:0}
 .qty{display:flex;align-items:center;gap:.35rem}
@@ -297,11 +314,17 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
 .sum .sv{font-family:var(--num);font-variant-numeric:tabular-nums;font-size:.86rem;color:var(--brand);font-weight:600;background:var(--brand-soft);padding:.2rem .5rem;border-radius:99px}
 .sum small{display:block;font-size:.75rem;color:var(--fg-3)}
 .hint{color:var(--fg-2);font-size:.87rem}
-@media (max-width:620px){th:nth-child(2),td:nth-child(2){display:none}th,td{padding:.72rem .35rem}}
+@media (max-width:620px){th:nth-child(2),td:nth-child(2){display:none}th,td{padding:.72rem .35rem}.adm-on th:nth-child(2),.adm-on td:nth-child(2){display:table-cell}}
 .btn-q{background:transparent;border-color:var(--line);color:var(--fg)}
 .admbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.8rem 1rem;margin:0 0 1rem;border:1px solid var(--accent);background:var(--accent-soft);border-radius:12px;font-family:var(--ui);font-size:.92rem}
 .admbar b{color:var(--accent)}
 .admbar .msg{flex-basis:100%;margin:0;color:var(--fg-2)}
+.ain{display:block;width:100%;font:inherit;font-size:.92rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);margin:.12rem 0}
+.ain.sm{font-size:.8rem;color:var(--fg-2)}
+.ain.ttl{font-family:var(--dsp);font-weight:700;font-size:1.05rem;max-width:28rem}
+.unitck{display:flex;align-items:center;gap:.3rem;font-size:.75rem;color:var(--fg-2);margin-top:.25rem;white-space:nowrap}
+.rm{border:1px solid #c0392b;color:#c0392b;background:transparent;border-radius:8px;padding:.32rem .6rem;cursor:pointer;font:inherit;font-size:.82rem}
+.additem{margin-top:.7rem}
 .pin{width:6.5rem;max-width:100%;font:inherit;padding:.4rem .55rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
 .admov{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(8,11,18,.55);padding:1rem}
 .admbox{width:min(360px,100%);background:var(--surface);color:var(--fg);border-radius:14px;padding:1.4rem;box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--ui)}
@@ -328,15 +351,18 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
 <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
 <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7.5h8M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11h10.8l2-8H6.3"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 11.5V4h7.5L21 14.5 13.5 22z"/><circle cx="7.4" cy="7.4" r="1.4"/></symbol>
 <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M7 4h10M7 8.5h10M14.5 4c0 4-3 4.5-7.5 4.5l8 11.5"/></symbol>
 <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10.5 21 19 10.5h-6z"/></symbol>
 </defs></svg>
 
-<div class="util f"><div class="wrap">
+<div class="util f" id="bar"><div class="wrap">
+  <a class="mini" href="#" id="mini" aria-label="Brahmaas Digital Flex, back to top"><img id="miniLogo" alt="Brahmaas"><span>Digital Flex</span></a>
   <span class="l kick"><svg class="ic ic-s"><use href="#i-pin"/></svg> Dharapuram · Tiruppur District</span>
   <span class="r2 kick"><svg class="ic ic-s"><use href="#i-phone"/></svg> <b id="ph1">+91 70103 59186</b></span>
+  <button class="cartbtn" type="button" id="cartbtn" aria-expanded="false" aria-controls="tray" aria-label="Your estimate"><svg class="ic"><use href="#i-cart"/></svg><span class="cb-n" id="cartn">0</span><span class="cb-t" id="cartt">₹0</span></button>
 </div></div>
 
 <header class="hero">
@@ -350,17 +376,17 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
       </div>
       <h1 class="r" style="animation-delay:.14s">Price List <span>2026</span></h1>
       <div class="hr"></div>
-      <p class="lede r" style="animation-delay:.22s">Star flex, backlit, LED boards, vinyl stickers, visiting cards, notices and posters — priced by size, nothing hidden. Every fixed-rate item carries a straight <b>₹50 discount</b>.</p>
+      <p class="lede r" style="animation-delay:.22s">Star flex, backlit, LED boards, vinyl stickers, visiting cards, notices and posters — priced by size, nothing hidden. Every fixed-rate item carries a straight <b id="disc1">₹50 discount</b>.</p>
       <div class="cta r" style="animation-delay:.3s">
         <a class="btn btn-p" href="#rates"><svg class="ic"><use href="#i-tag"/></svg> View price list</a>
         <button class="btn btn-wa" type="button" id="waTop"><svg class="ic"><use href="#i-chat"/></svg> Order on WhatsApp</button>
         <a class="btn btn-g" href="#visit"><svg class="ic"><use href="#i-pin"/></svg> Shop address</a>
       </div>
       <div class="figs r" style="animation-delay:.38s">
-        <div class="fig"><svg class="ic"><use href="#i-flex"/></svg><b>₹30</b><span>Banner / sq ft</span></div>
-        <div class="fig"><svg class="ic"><use href="#i-ruler"/></svg><b>₹75</b><span>Star flex / sq ft</span></div>
-        <div class="fig"><svg class="ic"><use href="#i-bolt"/></svg><b>₹300</b><span>3 × 2 ft flex</span></div>
-        <div class="fig"><svg class="ic"><use href="#i-card"/></svg><b>₹950</b><span>1,000 cards from</span></div>
+        <div class="fig"><svg class="ic"><use href="#i-flex"/></svg><b id="figA">₹30</b><span>Banner / sq ft</span></div>
+        <div class="fig"><svg class="ic"><use href="#i-ruler"/></svg><b id="figB">₹75</b><span>Star flex / sq ft</span></div>
+        <div class="fig"><svg class="ic"><use href="#i-bolt"/></svg><b id="figC">₹300</b><span id="figCl">3 × 2 ft flex</span></div>
+        <div class="fig"><svg class="ic"><use href="#i-card"/></svg><b id="figD">₹950</b><span>1,000 cards from</span></div>
       </div>
     </div>
     <div class="card r" style="animation-delay:.42s">
@@ -369,11 +395,11 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
       <dl>
         <div class="r3"><dt><svg class="ic ic-s"><use href="#i-pin"/></svg> Address</dt><dd>166 Mahendran Tower, 1st Floor</dd></div>
         <div class="r3"><dt>Landmark</dt><dd>5 Corner, Dharapuram – 638656</dd></div>
-        <div class="r3"><dt><svg class="ic ic-s"><use href="#i-phone"/></svg> Cell</dt><dd>+91 70103 59186</dd></div>
+        <div class="r3"><dt><svg class="ic ic-s"><use href="#i-phone"/></svg> Cell</dt><dd id="ph4">+91 70103 59186</dd></div>
         <div class="r3"><dt>Flex sizes</dt><dd>3 × 2 ft up to 20 × 10 ft</dd></div>
         <div class="r3"><dt>Also priced</dt><dd>Per square foot</dd></div>
       </dl>
-      <div class="stamp">₹50 OFF<small>Every fixed rate</small></div>
+      <div class="stamp"><span id="disc2">₹50 OFF</span><small>Every fixed rate</small></div>
     </div>
   </div>
 </header>
@@ -412,6 +438,7 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
     <div class="admbar" id="admbar" hidden>
       <span>Admin: <b id="admwho"></b></span>
       <label>Offer discount ₹ <input class="pin" type="number" id="admdisc" min="0" max="100000" step="1"></label>
+      <label>WhatsApp / phone <input class="pin" style="width:9.5rem" type="tel" inputmode="numeric" id="admphone" maxlength="14" placeholder="10-digit number"></label>
       <button class="btn btn-p" type="button" id="admsave">Save prices</button>
       <button class="btn btn-q" type="button" id="admpwbtn">Change password</button>
       <button class="btn btn-q" type="button" id="admout">Log out</button>
@@ -420,7 +447,7 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
         <input class="pin" style="width:14rem" type="password" id="admpw2" autocomplete="new-password" placeholder="Type it again" required minlength="8">
         <button class="btn btn-p" type="submit">Save password</button>
       </form>
-      <p class="msg" id="admmsg">Change a price in the Fixed column, then tap Save prices.</p>
+      <p class="msg" id="admmsg">Edit names, sizes, prices or categories below, add or remove items, then tap Save prices.</p>
     </div>
     <div id="list"></div>
   </div></section>
@@ -489,10 +516,10 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
   </div></div>
 </footer>
 
-<div class="tray">
+<div class="tray" id="tray" hidden role="dialog" aria-label="Your estimate">
   <div class="cmyk"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
-    <div class="hd"><span class="kick">Your estimate</span><span class="kick" id="cnt"></span></div>
+    <div class="hd"><span class="kick">Your estimate</span><span class="kick" id="cnt"></span><button class="x" type="button" id="trayx" aria-label="Close estimate">×</button></div>
     <ul id="cart"></ul>
     <p class="hint" id="hint">Add items from the rate sheet and they appear here.</p>
     <div class="sum">
@@ -556,28 +583,50 @@ try{for(var v=1;v<=6;v++)localStorage.removeItem("brahmaas-rates-v"+v)}catch(e){
 // Anyone can read them; Firestore security rules allow writes only from the admin accounts.
 var FB={key:"AIzaSyD57qJgRhrek3WV0EGozYdD9d02T1-N7AM",project:"brahmaas-digital-flex"};
 var ADMINS=["917010359186","919159889998"];
-var LIVE="brahmaas-live-v1", AKEY="brahmaas-admin-v1", admin=null;
+var LIVE="brahmaas-live-v2", AKEY="brahmaas-admin-v1", admin=null;
+try{localStorage.removeItem("brahmaas-live-v1")}catch(e){}
 function liveOn(){return !!(FB.key&&FB.project&&window.fetch)}
 function fsUrl(){return "https://firestore.googleapis.com/v1/projects/"+FB.project+"/databases/(default)/documents/site/prices?key="+FB.key}
 function okPrice(v){return typeof v==="number"&&isFinite(v)&&v>=1&&v<=1000000}
+function cleanText(x,max){return typeof x==="string"?x.replace(/\s+/g," ").trim().slice(0,max):""}
+// Accept only a well-formed item list: same categories, every item named and priced.
+function cleanData(arr){
+  if(!Array.isArray(arr)||arr.length!==DATA.length)return null;
+  var out=[];
+  for(var ci=0;ci<arr.length;ci++){
+    var g=arr[ci];if(!g||!Array.isArray(g.items)||g.items.length>80)return null;
+    var items=[];
+    for(var i=0;i<g.items.length;i++){
+      var it=g.items[i]||{},n=cleanText(it.n,60),pr=Number(it.p);
+      if(!n||!okPrice(pr))return null;
+      items.push({n:n,d:cleanText(it.d,60),p:Math.round(pr),u:it.u?1:0});
+    }
+    out.push({c:cleanText(g.c,60)||DATA[ci].c,items:items});
+  }
+  return out;
+}
+function cleanPhone(x){var d=String(x||"").replace(/\D/g,"");if(d.length===10)d="91"+d;return /^91[6-9]\d{9}$/.test(d)?d:""}
 function applyLive(o){
   if(!o||typeof o!=="object")return false;
-  var p=o.p||{};
-  DATA.forEach(function(g,ci){g.items.forEach(function(it,ii){var x=p[ci+"-"+ii];if(okPrice(x))it.p=Math.round(x)})});
+  var dt=cleanData(o.data);
+  if(dt)dt.forEach(function(g,ci){DATA[ci].c=g.c;DATA[ci].items=g.items});
   if(typeof o.disc==="number"&&isFinite(o.disc)&&o.disc>=0&&o.disc<=100000)DISC=Math.round(o.disc);
+  var ph=cleanPhone(o.phone);if(ph)WA=ph;
   return true;
 }
-function snapshot(){var p={};DATA.forEach(function(g,ci){g.items.forEach(function(it,ii){p[ci+"-"+ii]=it.p})});return{p:p,disc:DISC}}
+function snapshot(){
+  return{data:DATA.map(function(g){return{c:g.c,items:g.items.map(function(it){return{n:it.n,d:it.d||"",p:it.p,u:it.u?1:0}})}}),disc:DISC,phone:WA};
+}
 function numOf(v){return v?Number(v.integerValue!=null?v.integerValue:v.doubleValue):NaN}
 function fromDoc(d){
-  var f=(d&&d.fields)||{},m=(f.p&&f.p.mapValue&&f.p.mapValue.fields)||{},o={p:{}};
-  Object.keys(m).forEach(function(k){o.p[k]=numOf(m[k])});
+  var f=(d&&d.fields)||{},o={};
+  try{if(f.data&&f.data.stringValue)o.data=JSON.parse(f.data.stringValue)}catch(e){}
   if(f.disc)o.disc=numOf(f.disc);
+  if(f.phone)o.phone=f.phone.stringValue;
   return o;
 }
 function toDoc(o){
-  var m={};Object.keys(o.p).forEach(function(k){m[k]={integerValue:String(o.p[k])}});
-  return{fields:{p:{mapValue:{fields:m}},disc:{integerValue:String(o.disc)},at:{timestampValue:new Date().toISOString()}}};
+  return{fields:{data:{stringValue:JSON.stringify(o.data)},disc:{integerValue:String(o.disc)},phone:{stringValue:o.phone},at:{timestampValue:new Date().toISOString()}}};
 }
 function keepLive(o){try{localStorage.setItem(LIVE,JSON.stringify(o))}catch(e){}}
 if(liveOn()){try{applyLive(JSON.parse(localStorage.getItem(LIVE)))}catch(e){}}
@@ -630,12 +679,16 @@ function draw(){
     if(filter!=="all"&&filter!==g.k)return;
     var hits=g.items.map(function(it,ii){return{it:it,ii:ii}}).filter(function(o){
       return !q||(o.it.n+" "+o.it.d+" "+g.c).toLowerCase().indexOf(q)>-1});
-    if(!hits.length)return;
+    if(!hits.length&&!(admin&&!q))return;
     shown++;
     var sec=document.createElement("div");sec.className="cat";paint(sec,g);
     var ch=document.createElement("div");ch.className="ch";
     var tl=document.createElement("span");tl.className="tile";tl.appendChild(icon(g.icon));
-    var h=document.createElement("h3");h.textContent=g.c;
+    var h=document.createElement("h3");
+    if(admin){
+      var ct=document.createElement("input");ct.className="ain ttl";ct.value=g.c;ct.maxLength=60;ct.setAttribute("aria-label","Category name");
+      ct.oninput=function(){g.c=ct.value;admDirty()};ct.onchange=drawChips;h.appendChild(ct);
+    }else h.textContent=g.c;
     var l=document.createElement("span");l.className="kick";l.textContent=hits.length+" items";
     ch.appendChild(tl);ch.appendChild(h);ch.appendChild(l);sec.appendChild(ch);
 
@@ -649,9 +702,17 @@ function draw(){
       var tr=document.createElement("tr");
 
       var td1=document.createElement("td");td1.className="nm";
-      var bb=document.createElement("b");bb.textContent=it.n;
-      var sp=document.createElement("span");sp.textContent=it.d;
-      td1.appendChild(bb);td1.appendChild(sp);
+      if(admin){
+        var ni=document.createElement("input");ni.className="ain";ni.value=it.n;ni.maxLength=60;ni.placeholder="Item name or size";ni.setAttribute("aria-label","Item name");
+        ni.oninput=function(){it.n=ni.value;admDirty()};ni.onchange=function(){buildFixed();fillMaterials();drawCart()};
+        var di=document.createElement("input");di.className="ain sm";di.value=it.d||"";di.maxLength=60;di.placeholder="Detail, e.g. 1,000 cards";di.setAttribute("aria-label","Item detail");
+        di.oninput=function(){it.d=di.value;admDirty()};
+        td1.appendChild(ni);td1.appendChild(di);
+      }else{
+        var bb=document.createElement("b");bb.textContent=it.n;
+        var sp=document.createElement("span");sp.textContent=it.d;
+        td1.appendChild(bb);td1.appendChild(sp);
+      }
 
       var td2=document.createElement("td");
       var td3=document.createElement("td");
@@ -667,19 +728,39 @@ function draw(){
         if(nw<b){w.textContent=rs(b)}else{w.style.textDecoration="none";w.textContent="—"}
         td2.appendChild(w);
       }
-      if(it.u){var u=document.createElement("span");u.className="unit";u.textContent="per sq ft";td3.appendChild(u)}
+      if(admin){
+        var ul=document.createElement("label");ul.className="unitck";
+        var uc=document.createElement("input");uc.type="checkbox";uc.checked=!!it.u;
+        uc.onchange=function(){it.u=uc.checked?1:0;admDirty();redraw()};
+        ul.appendChild(uc);ul.appendChild(document.createTextNode("per sq ft"));td3.appendChild(ul);
+      }else if(it.u){var u=document.createElement("span");u.className="unit";u.textContent="per sq ft";td3.appendChild(u)}
 
       var td4=document.createElement("td");
+      if(admin){
+        var rmb=document.createElement("button");rmb.type="button";rmb.className="rm";rmb.textContent="Remove";
+        rmb.onclick=function(){if(window.confirm("Remove \""+(it.n||"this item")+"\" from the price list?")){removeItem(ci,ii);admDirty();redraw()}};
+        td4.appendChild(rmb);
+      }else{
       var ad=document.createElement("button");ad.className="add";ad.type="button";
       if(cart[k]){ad.dataset.in="1";ad.appendChild(icon("i-check","ic"));ad.appendChild(document.createTextNode("Added"))}
       else{ad.appendChild(icon("i-plus","ic"));ad.appendChild(document.createTextNode("Add"))}
       ad.onclick=function(){cart[k]=(cart[k]||0)+1;drawCart();draw()};
       td4.appendChild(ad);
+      }
 
       tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);tr.appendChild(td4);
       tbody.appendChild(tr);
     });
-    tb.appendChild(tbody);sec.appendChild(tb);list.appendChild(sec);
+    tb.appendChild(tbody);sec.appendChild(tb);
+    if(admin){
+      var nb=document.createElement("button");nb.type="button";nb.className="btn btn-q additem";nb.textContent="+ Add item to "+g.c;
+      nb.onclick=function(){g.items.push({n:"",d:"",p:100,u:g.k==="sqft"?1:0});admDirty();draw();
+        var box=list.querySelector('.cat[data-ci="'+ci+'"]'),nm=box?box.querySelectorAll("td.nm input.ain:not(.sm)"):[];
+        if(nm.length)nm[nm.length-1].focus()};
+      sec.appendChild(nb);
+    }
+    sec.dataset.ci=ci;
+    list.appendChild(sec);
   });
   if(!shown){var p=document.createElement("p");p.className="none";p.textContent="Nothing matches that search. Try flex, card, notice or a size such as 6x4.";list.appendChild(p)}
 }
@@ -737,7 +818,7 @@ function calc(){
   if(!r.w||!r.h){document.getElementById("cmeta").textContent="Enter a width and height between 0.5 and 100 ft";tag.hidden=true;return}
   if(r.fixed){
     document.getElementById("cmeta").textContent=r.fixed.label+" standard size × "+r.q;
-    tag.hidden=false;tag.textContent="Fixed rate · ₹50 off applied";
+    tag.hidden=false;tag.textContent=DISC>0&&offerOn()?"Fixed rate · ₹"+DISC+" off applied":"Fixed rate";
   }else{
     document.getElementById("cmeta").textContent=r.w+" × "+r.h+" ft = "+r.area.toFixed(2)+" sq ft × ₹"+r.m.rate+" × "+r.q;
     tag.hidden=false;tag.textContent="Per square foot";
@@ -787,7 +868,13 @@ function drawCart(){
   document.getElementById("total").textContent=rs(tot);
   document.getElementById("saved").textContent=sv>0?("you save "+rs(sv)):"";
   document.getElementById("cnt").textContent=n?(n+" item"+(n>1?"s":"")):"";
+  document.getElementById("cartn").textContent=n;
+  document.getElementById("cartt").textContent=rs(tot);
+  var cb=document.getElementById("cartbtn");
+  if(n>lastN&&lastN>-1){cb.classList.remove("bump");void cb.offsetWidth;cb.classList.add("bump")}
+  lastN=n;
 }
+var lastN=-1;
 
 function waOpen(text){
   var u="https://wa.me/"+WA+"?text="+encodeURIComponent(text);
@@ -801,7 +888,7 @@ document.getElementById("send").onclick=function(){
   var L=lines();
   if(!L.length){
     var hn=document.getElementById("hint");hn.hidden=false;
-    hn.textContent="Add at least one item from the rate sheet first.";
+    hn.textContent="Add at least one item from the rate sheet first.";openTray(false);
     document.getElementById("rates").scrollIntoView({behavior:"smooth"});return;
   }
   var t=SHOP+" — order request\n\n",tot=0;
@@ -820,7 +907,27 @@ try{
   }
 }catch(e){}
 
-function redraw(){draw();fillMaterials();drawCart();fromPrices()}
+function pruneCart(){Object.keys(cart).forEach(function(k){var a=k.split("-");if(!DATA[+a[0]]||!DATA[+a[0]].items[+a[1]])delete cart[k]})}
+function removeItem(ci,ii){
+  DATA[ci].items.splice(ii,1);
+  var nc={};Object.keys(cart).forEach(function(k){var a=k.split("-").map(Number);
+    if(a[0]!==ci){nc[k]=cart[k];return} if(a[1]===ii)return; nc[a[0]+"-"+(a[1]>ii?a[1]-1:a[1])]=cart[k]});
+  cart=nc;
+}
+function fmtPhone(d){return "+"+d.slice(0,2)+" "+d.slice(2,7)+" "+d.slice(7)}
+function setTxt(id,t){var e=document.getElementById(id);if(e)e.textContent=t}
+function findItem(re,uOnly){for(var ci=0;ci<DATA.length;ci++)for(var ii=0;ii<DATA[ci].items.length;ii++){var it=DATA[ci].items[ii];if(re.test(it.n)&&(!uOnly||it.u))return it}return null}
+// Shop details shown around the page follow the live data too.
+function paintShop(){
+  ["ph1","ph2","ph3","ph4"].forEach(function(i){setTxt(i,fmtPhone(WA))});
+  setTxt("disc1","₹"+DISC+" discount");setTxt("disc2","₹"+DISC+" OFF");
+  var a=findItem(/banner/i,true),b=findItem(/star flex/i,true),c=DATA[0].items[0],cards=DATA.filter(function(g){return g.k==="card"})[0];
+  if(a)setTxt("figA",rs(a.p));
+  if(b)setTxt("figB",rs(b.p));
+  if(c){setTxt("figC",rs(net(c,c.p)));setTxt("figCl",c.n+" flex")}
+  if(cards&&cards.items.length)setTxt("figD",rs(Math.min.apply(null,cards.items.map(function(it){return net(it,it.p)}))));
+}
+function redraw(){pruneCart();buildFixed();drawChips();draw();fillMaterials();drawCart();fromPrices();paintShop()}
 function loadLive(){
   if(!liveOn())return;
   fetch(fsUrl(),{cache:"no-store"}).then(function(r){if(r.status===404)return null;if(!r.ok)throw r.status;return r.json()})
@@ -836,9 +943,11 @@ function digits(s){var d=String(s||"").replace(/\D/g,"");if(d.length===10)d="91"
 function showAdmin(){
   var on=!!admin;
   document.getElementById("admbar").hidden=!on;
+  document.getElementById("list").classList.toggle("adm-on",on);
   if(on){
     document.getElementById("admwho").textContent="+"+admin.num.slice(0,2)+" "+admin.num.slice(2);
     document.getElementById("admdisc").value=DISC;
+    document.getElementById("admphone").value=WA.slice(2);
   }
   redraw();
 }
@@ -862,7 +971,8 @@ document.getElementById("admform").onsubmit=function(e){
   .catch(function(m){aerr.textContent=typeof m==="string"?m:"Could not reach the server. Check the internet and try again."})
   .then(function(){go.disabled=false});
 };
-document.getElementById("admdisc").oninput=function(){var x=Number(this.value);if(isFinite(x)&&x>=0&&x<=100000){DISC=Math.round(x);draw();fillMaterials();drawCart();fromPrices();admDirty()}};
+document.getElementById("admdisc").oninput=function(){var x=Number(this.value);if(isFinite(x)&&x>=0&&x<=100000){DISC=Math.round(x);draw();fillMaterials();drawCart();fromPrices();paintShop();admDirty()}};
+document.getElementById("admphone").oninput=function(){var d=cleanPhone(this.value);if(d){WA=d;paintShop();admDirty()}else admMsg("Enter a 10-digit mobile number.")};
 function logout(){admin=null;try{sessionStorage.removeItem(AKEY)}catch(e){}location.reload()}
 document.getElementById("admout").onclick=logout;
 document.getElementById("admpwbtn").onclick=function(){var f=document.getElementById("admpw");f.hidden=!f.hidden;if(!f.hidden)document.getElementById("admpw1").focus()};
@@ -885,7 +995,10 @@ document.getElementById("admpw").onsubmit=function(e){
 };
 document.getElementById("admsave").onclick=function(){
   if(!admin||Date.now()>admin.exp){admMsg("Login expired. Log out and log in again.");return}
-  var o=snapshot(), btn=this;btn.disabled=true;admMsg("Saving…");
+  var o=snapshot(), btn=this;
+  if(!cleanData(o.data)){admMsg("Every item needs a name and a price between ₹1 and ₹10,00,000. Fix the empty ones, then save.");return}
+  o.data=cleanData(o.data);
+  btn.disabled=true;admMsg("Saving…");
   fetch(fsUrl(),{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+admin.token},body:JSON.stringify(toDoc(o))})
   .then(function(r){if(!r.ok)throw r.status;keepLive(o);dirty=false;admMsg("Saved. Customers on the website and the app now see these prices.")})
   .catch(function(c){admMsg(c===401||c===403?"Not allowed. Log out and log in again.":"Could not save. Check the internet and try again.")})
@@ -896,14 +1009,29 @@ if(liveOn()){
   try{var a=JSON.parse(sessionStorage.getItem(AKEY));if(a&&a.token&&a.exp>Date.now()&&ADMINS.indexOf(a.num)>-1)admin=a}catch(e){}
 }
 
-// Keep the footer (Privacy and Admin links) above the fixed estimate tray, whatever its height.
-var trayEl=document.querySelector(".tray");
-function fitTray(){if(trayEl)document.body.style.paddingBottom=(trayEl.offsetHeight+16)+"px"}
-var drawCartBase=drawCart;drawCart=function(){drawCartBase();fitTray()};
-window.addEventListener("resize",fitTray);window.addEventListener("load",fitTray);
+// Compact sticky header: the shop name shrinks into the top bar once the big logo scrolls away.
+var bar=document.getElementById("bar"), tray=document.getElementById("tray"), cartbtn=document.getElementById("cartbtn");
+var lock=document.querySelector(".lock"), wm=document.querySelector(".lock .wm");
+if(wm)document.getElementById("miniLogo").src=wm.src;
+function setBarH(){document.documentElement.style.setProperty("--barh",bar.offsetHeight+"px")}
+function onScroll(){var s=lock?lock.getBoundingClientRect().bottom<bar.offsetHeight:window.scrollY>200;if(s!==bar.classList.contains("scrolled")){bar.classList.toggle("scrolled",s);setBarH()}}
+window.addEventListener("scroll",onScroll,{passive:true});
+window.addEventListener("resize",function(){setBarH();onScroll()});
+document.getElementById("mini").onclick=function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})};
+// Estimate opens as a small panel from the cart button at the top right.
+function openTray(on){tray.hidden=!on;cartbtn.setAttribute("aria-expanded",on?"true":"false")}
+cartbtn.onclick=function(){openTray(tray.hidden)};
+document.getElementById("trayx").onclick=function(){openTray(false)};
+document.addEventListener("click",function(e){
+  if(tray.hidden)return;
+  var path=e.composedPath?e.composedPath():[];
+  if(path.indexOf(tray)<0&&path.indexOf(cartbtn)<0)openTray(false);
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")openTray(false)});
+setBarH();onScroll();
 
-cart["2-0"]=1;cart["0-4"]=1;
-buildFixed();drawChips();draw();fillMaterials();drawCart();fromPrices();
+cart["2-0"]=1;cart["0-4"]=1;pruneCart();
+buildFixed();drawChips();draw();fillMaterials();drawCart();fromPrices();paintShop();
 if(admin)showAdmin();
 loadLive();
 if(location.hash==="#admin")openLogin();

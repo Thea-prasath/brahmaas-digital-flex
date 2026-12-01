@@ -1,6 +1,7 @@
 rules_version = '2';
 // Paste into Firebase console > Firestore Database > Rules.
 // Anyone can read the price list; only the two admin numbers can change it.
+// data = the item list as JSON, disc = offer discount, phone = shop WhatsApp number.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /site/prices {
@@ -10,9 +11,12 @@ service cloud.firestore {
           '917010359186@admin.brammahsdigital.com',
           '919159889998@admin.brammahsdigital.com'
         ]
-        && request.resource.data.keys().hasOnly(['p', 'disc', 'at'])
-        && request.resource.data.p is map
-        && request.resource.data.disc is int;
+        && request.resource.data.keys().hasOnly(['data', 'disc', 'phone', 'at'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 60000
+        && request.resource.data.disc is int
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 15;
     }
     match /{document=**} {
       allow read, write: if false;
