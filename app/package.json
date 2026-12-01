@@ -1,0 +1,19 @@
+{
+  "name": "brahmaas-digital-flex-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Android (Play Store) build of the Brahmaas Digital Flex price list",
+  "scripts": {
+    "copy-web": "rm -rf www && mkdir -p www && cp -r ../index.html ../privacy.html ../sw.js ../manifest.webmanifest ../icons www/",
+    "sync": "npm run copy-web && npx cap sync android",
+    "bundle": "npm run sync && cd android && ./gradlew bundleRelease",
+    "apk": "npm run sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11"
+  }
+}
