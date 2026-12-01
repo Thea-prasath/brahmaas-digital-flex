@@ -230,9 +230,7 @@ tbody tr:hover{background:var(--cs)}
 .add .ic{width:16px;height:16px}
 .add:hover{background:var(--cc);color:#fff;border-color:var(--cc);transform:translateY(-1px)}
 .add[data-in="1"]{border-color:var(--cc);color:var(--cc);background:var(--cs)}
-.ed{width:6.2rem;font-family:var(--num);font-weight:600;font-variant-numeric:tabular-nums;font-size:1rem;text-align:right;padding:.34rem .45rem;border:1px solid var(--cc);border-radius:8px;background:var(--paper);color:var(--fg)}
 .none{color:var(--fg-2);margin-top:1.6rem}
-.editnote{margin-top:1.5rem;padding:.9rem 1.1rem;border-left:4px solid var(--accent);background:var(--accent-soft);font-size:.9rem;color:var(--fg-2);border-radius:0 10px 10px 0}
 
 /* ---------- calculator ---------- */
 .calc{position:relative;overflow:hidden;background:linear-gradient(135deg,#101a2b,#0f1420 60%,#15202f);color:var(--on-ink)}
@@ -395,13 +393,11 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
     <div class="wrap">
       <span class="fieldwrap"><svg class="ic ic-s"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Search item or size…" aria-label="Search items"></span>
       <label class="sw"><input type="checkbox" id="offer" checked> Offer price</label>
-      <label class="sw"><input type="checkbox" id="edit"> Edit rates</label>
     </div>
     <div class="wrap"><div class="chips" id="chips"></div></div>
   </div>
   <section style="padding-top:1.8rem"><div class="wrap">
     <div id="list"></div>
-    <p class="editnote" id="editnote" hidden></p>
   </div></section>
 </div>
 
@@ -412,10 +408,10 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
     <p>Enter the finished size in feet. Standard flex sizes use the fixed rate; any other size is billed per square foot.</p>
   </div>
   <div class="cbox">
-    <div class="cf"><label for="cw">Width (ft)</label><input type="number" id="cw" value="6" min="0.5" step="0.5"></div>
-    <div class="cf"><label for="chh">Height (ft)</label><input type="number" id="chh" value="4" min="0.5" step="0.5"></div>
+    <div class="cf"><label for="cw">Width (ft)</label><input type="number" id="cw" value="6" min="0.5" max="100" step="0.5"></div>
+    <div class="cf"><label for="chh">Height (ft)</label><input type="number" id="chh" value="4" min="0.5" max="100" step="0.5"></div>
     <div class="cf"><label for="cm">Material</label><select id="cm"></select></div>
-    <div class="cf"><label for="cq">Quantity</label><input type="number" id="cq" value="1" min="1" step="1"></div>
+    <div class="cf"><label for="cq">Quantity</label><input type="number" id="cq" value="1" min="1" max="1000" step="1"></div>
   </div>
   <div class="cout">
     <div>
@@ -514,11 +510,11 @@ var DATA=[
   {n:"Wall poster, multicolour",d:"100 posters",p:1800}]}
 ];
 
-var KEY="brahmaas-rates-v6", cart={}, extra=[], filter="all", store={};
-try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){store={}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+var cart={}, extra=[], filter="all";
+// Rates come only from DATA above; customers cannot change them. Clear rate edits saved by older versions.
+try{for(var v=1;v<=6;v++)localStorage.removeItem("brahmaas-rates-v"+v)}catch(e){}
 function id(ci,ii){return ci+"-"+ii}
-function base(ci,ii){var k=id(ci,ii);return store[k]!=null?store[k]:DATA[ci].items[ii].p}
+function base(ci,ii){return DATA[ci].items[ii].p}
 function offerOn(){return document.getElementById("offer").checked}
 function net(it,b){return (offerOn()&&!it.u)?Math.max(b-DISC,0):b}
 function rs(n){return "₹"+Math.round(Number(n)).toLocaleString("en-IN")}
@@ -560,10 +556,6 @@ for(var j=0;j<jumps.length;j++)(function(a){
 var list=document.getElementById("list");
 function draw(){
   var q=document.getElementById("q").value.trim().toLowerCase();
-  var editing=document.getElementById("edit").checked;
-  var en=document.getElementById("editnote");
-  en.hidden=!editing;
-  en.textContent="Rate edits are saved on this device only. To change the published list for every customer, send the new rates and we will set them in the page itself.";
   list.innerHTML="";
   var shown=0;
   DATA.forEach(function(g,ci){
@@ -595,19 +587,12 @@ function draw(){
 
       var td2=document.createElement("td");
       var w=document.createElement("span");w.className="was";
-      if(!editing&&nw<b){w.textContent=rs(b)}else{w.style.textDecoration="none";w.textContent="—"}
+      if(nw<b){w.textContent=rs(b)}else{w.style.textDecoration="none";w.textContent="—"}
       td2.appendChild(w);
 
       var td3=document.createElement("td");
-      if(editing){
-        var inp=document.createElement("input");inp.className="ed";inp.type="number";inp.min="0";inp.step="10";
-        inp.value=b;inp.id="ed-"+k;inp.setAttribute("aria-label",it.n+" rate");
-        inp.onchange=function(){var v=parseInt(inp.value,10);if(!isNaN(v)&&v>=0){store[k]=v;save();draw();drawCart();fillMaterials();fromPrices()}};
-        td3.appendChild(inp);
-      }else{
-        var n2=document.createElement("span");n2.className="now"+(nw<b?" cut":"");n2.textContent=rs(nw);td3.appendChild(n2);
-        if(it.u){var u=document.createElement("span");u.className="unit";u.textContent="per sq ft";td3.appendChild(u)}
-      }
+      var n2=document.createElement("span");n2.className="now"+(nw<b?" cut":"");n2.textContent=rs(nw);td3.appendChild(n2);
+      if(it.u){var u=document.createElement("span");u.className="unit";u.textContent="per sq ft";td3.appendChild(u)}
 
       var td4=document.createElement("td");
       var ad=document.createElement("button");ad.className="add";ad.type="button";
@@ -646,9 +631,10 @@ function findFixed(w,h){
   return null;
 }
 function calcParts(){
-  var w=parseFloat(document.getElementById("cw").value)||0;
-  var h=parseFloat(document.getElementById("chh").value)||0;
-  var qn=Math.max(1,parseInt(document.getElementById("cq").value,10)||1);
+  // Only sane sizes and quantities: blocks negative, zero or absurd values that would give a wrong estimate.
+  function size(id){var v=parseFloat(document.getElementById(id).value);return (isFinite(v)&&v>=0.5&&v<=100)?Math.round(v*100)/100:0}
+  var w=size("cw"), h=size("chh");
+  var qn=Math.min(1000,Math.max(1,parseInt(document.getElementById("cq").value,10)||1));
   var m=MATS[document.getElementById("cm").selectedIndex]||{label:"",rate:0,isFlex:false};
   var area=w*h;
   var f=m.isFlex?findFixed(w,h):null;
@@ -673,7 +659,7 @@ function calc(){
   var r=calcParts();
   countTo(r.each*r.q);
   var tag=document.getElementById("ctag");
-  if(!r.w||!r.h){document.getElementById("cmeta").textContent="Enter a width and height";tag.hidden=true;return}
+  if(!r.w||!r.h){document.getElementById("cmeta").textContent="Enter a width and height between 0.5 and 100 ft";tag.hidden=true;return}
   if(r.fixed){
     document.getElementById("cmeta").textContent=r.fixed.label+" standard size × "+r.q;
     tag.hidden=false;tag.textContent="Fixed rate · ₹50 off applied";
@@ -745,13 +731,12 @@ document.getElementById("send").onclick=function(){
   }
   var t=SHOP+" — order request\n\n",tot=0;
   L.forEach(function(x){tot+=x.each*x.q;t+="• "+x.label+" ("+x.sub+") × "+x.q+" = "+rs(x.each*x.q)+"\n"});
-  t+="\nEstimate: "+rs(tot)+"\n\nName: \nTown: \nDate needed: \nMatter / logo: ";
+  t+="\nEstimate: "+rs(tot)+" (shop will confirm the final price)\n\nName: \nTown: \nDate needed: \nMatter / logo: ";
   waOpen(t);
 };
 
 document.getElementById("q").oninput=draw;
 document.getElementById("offer").onchange=function(){draw();drawCart();fillMaterials();fromPrices()};
-document.getElementById("edit").onchange=draw;
 
 try{
   var sent=document.getElementById("sentinel"), bar=document.getElementById("toolbar");
