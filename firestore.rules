@@ -18,6 +18,30 @@ service cloud.firestore {
         && request.resource.data.phone is string
         && request.resource.data.phone.size() <= 15;
     }
+    // Shop photos: photos/<slot> holds one compressed image; site/photos says when each was last changed.
+    match /photos/{slot} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email in [
+          '917010359186@admin.brammahsdigital.com',
+          '919159889998@admin.brammahsdigital.com'
+        ]
+        && slot in ['flex', 'led', 'cards', 'posters', 'roll', 'colour', 'press', 'outdoor']
+        && request.resource.data.keys().hasOnly(['img', 'at'])
+        && request.resource.data.img is string
+        && request.resource.data.img.size() < 1000000;
+    }
+    match /site/photos {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email in [
+          '917010359186@admin.brammahsdigital.com',
+          '919159889998@admin.brammahsdigital.com'
+        ]
+        && request.resource.data.keys().hasOnly(['v'])
+        && request.resource.data.v is map
+        && request.resource.data.v.keys().hasOnly(['flex', 'led', 'cards', 'posters', 'roll', 'colour', 'press', 'outdoor']);
+    }
     match /{document=**} {
       allow read, write: if false;
     }

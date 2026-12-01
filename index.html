@@ -211,6 +211,11 @@ section{padding-block:3.6rem}
 .gal{display:grid;gap:1rem;grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gal figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--sunk);box-shadow:var(--shadow)}
+.phedit{position:absolute;top:.6rem;right:.6rem;z-index:3;display:none;flex-wrap:wrap;justify-content:flex-end;gap:.35rem;max-width:calc(100% - 1.2rem)}
+.adm-photo .phedit{display:flex}
+.phedit button{font:600 .8rem/1 var(--ui);padding:.5rem .7rem;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(8,11,18,.78);color:#fff;cursor:pointer}
+.phedit button:hover{background:rgba(8,11,18,.95)}
+.phedit .st{flex-basis:100%;text-align:right;font:600 .78rem/1.3 var(--ui);color:#fff;text-shadow:0 1px 3px #000}
 .gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,.8,.3,1)}
 .gal figure:hover img{transform:scale(1.05)}
 .gal figcaption{position:absolute;inset:auto 0 0 0;padding:2.2rem .95rem .9rem;color:#fff;font-weight:600;font-size:.92rem;line-height:1.3;background:linear-gradient(180deg,transparent,rgba(8,11,18,.82))}
@@ -429,10 +434,10 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
     <p>Tap any card to jump straight to its rates.</p>
   </div>
   <nav class="idx">
-    <a href="#rates" data-jump="size" style="--cc:var(--c1);--cs:var(--c1s)"><span class="ph"><img src="img/flex.webp" srcset="img/flex.webp 800w, img/flex@2x.webp 1600w" sizes="(max-width:560px) 100vw, (max-width:1100px) 50vw, 300px" alt="Large-format flex printer running a banner" width="800" height="600" loading="lazy" decoding="async"><span class="tile"><svg class="ic"><use href="#i-flex"/></svg></span></span><span class="bd"><h3>Flex — Fixed Sizes</h3><p>Fifteen standard sizes from 3 × 2 ft up to 20 × 10 ft, priced per piece.</p><span class="ft"><span class="from" data-from="size"></span><svg class="ic go"><use href="#i-go"/></svg></span></span></a>
-    <a href="#rates" data-jump="sqft" style="--cc:var(--c2);--cs:var(--c2s)"><span class="ph"><img src="img/led.webp" srcset="img/led.webp 800w, img/led@2x.webp 1600w" sizes="(max-width:560px) 100vw, (max-width:1100px) 50vw, 300px" alt="Glowing LED shop sign" width="800" height="600" loading="lazy" decoding="async"><span class="tile"><svg class="ic"><use href="#i-ruler"/></svg></span></span><span class="bd"><h3>Flex, Sticker &amp; LED Board</h3><p>Star flex, backlit, LED board, vinyl sticker and first-quality banner, per sq ft.</p><span class="ft"><span class="from" data-from="sqft"></span><svg class="ic go"><use href="#i-go"/></svg></span></span></a>
-    <a href="#rates" data-jump="card" style="--cc:var(--c3);--cs:var(--c3s)"><span class="ph"><img src="img/cards.webp" srcset="img/cards.webp 800w, img/cards@2x.webp 1600w" sizes="(max-width:560px) 100vw, (max-width:1100px) 50vw, 300px" alt="Premium black visiting card" width="800" height="600" loading="lazy" decoding="async"><span class="tile"><svg class="ic"><use href="#i-card"/></svg></span></span><span class="bd"><h3>Visiting Cards</h3><p>Classy, matt, synthetic and linen special card — single or two side.</p><span class="ft"><span class="from" data-from="card"></span><svg class="ic go"><use href="#i-go"/></svg></span></span></a>
-    <a href="#rates" data-jump="notice" style="--cc:var(--c4);--cs:var(--c4s)"><span class="ph"><img src="img/posters.webp" srcset="img/posters.webp 800w, img/posters@2x.webp 1600w" sizes="(max-width:560px) 100vw, (max-width:1100px) 50vw, 300px" alt="Wall covered in colourful printed posters" width="800" height="600" loading="lazy" decoding="async"><span class="tile"><svg class="ic"><use href="#i-doc"/></svg></span></span><span class="bd"><h3>Notices &amp; Posters</h3><p>Multicolour and single colour notices, and multicolour wall posters.</p><span class="ft"><span class="from" data-from="notice"></span><svg class="ic go"><use href="#i-go"/></svg></span></span></a>
+    <a href="#rates" data-jump="size" style="--cc:var(--c1);--cs:var(--c1s)"><span class="ph"><img data-photo="flex" src="img/flex.webp" srcset="img/flex.webp 800w, img/flex@2x.webp 1600w" sizes="(max-width:560px) 100vw, (max-width:1100px) 50vw, 300px" alt="Large-format flex printer running a banner" width="800" height="600" loading="lazy" decoding="async"><span class="tile"><svg class="ic"><use href="#i-flex"/></svg></span></span><span class="bd"><h3>Flex — Fixed Sizes</h3><p>Fifteen standard sizes from 3 × 2 ft up to 20 × 10 ft, priced per piece.</p><span class="ft"><span class="from" data-from="size"></span><svg class="ic go"><use href="#i-go"/></svg></span></span></a>
+    <a href="#rates" data-jump="sqft" style="--cc:var(--c2);--cs:var(--c2s)"><span class="ph"><img data-photo="led" src="img/led.webp" srcset="img/led.webp 800w, img/led@2x.webp 1600w" sizes="(max-width:560px) 100vw, (max-width:1100px) 50vw, 300px" alt="Glowing LED shop sign" width="800" height="600" loading="lazy" decoding="async"><span class="tile"><svg class="ic"><use href="#i-ruler"/></svg></span></span><span class="bd"><h3>Flex, Sticker &amp; LED Board</h3><p>Star flex, backlit, LED board, vinyl sticker and first-quality banner, per sq ft.</p><span class="ft"><span class="from" data-from="sqft"></span><svg class="ic go"><use href="#i-go"/></svg></span></span></a>
+    <a href="#rates" data-jump="card" style="--cc:var(--c3);--cs:var(--c3s)"><span class="ph"><img data-photo="cards" src="img/cards.webp" srcset="img/cards.webp 800w, img/cards@2x.webp 1600w" sizes="(max-width:560px) 100vw, (max-width:1100px) 50vw, 300px" alt="Premium black visiting card" width="800" height="600" loading="lazy" decoding="async"><span class="tile"><svg class="ic"><use href="#i-card"/></svg></span></span><span class="bd"><h3>Visiting Cards</h3><p>Classy, matt, synthetic and linen special card — single or two side.</p><span class="ft"><span class="from" data-from="card"></span><svg class="ic go"><use href="#i-go"/></svg></span></span></a>
+    <a href="#rates" data-jump="notice" style="--cc:var(--c4);--cs:var(--c4s)"><span class="ph"><img data-photo="posters" src="img/posters.webp" srcset="img/posters.webp 800w, img/posters@2x.webp 1600w" sizes="(max-width:560px) 100vw, (max-width:1100px) 50vw, 300px" alt="Wall covered in colourful printed posters" width="800" height="600" loading="lazy" decoding="async"><span class="tile"><svg class="ic"><use href="#i-doc"/></svg></span></span><span class="bd"><h3>Notices &amp; Posters</h3><p>Multicolour and single colour notices, and multicolour wall posters.</p><span class="ft"><span class="from" data-from="notice"></span><svg class="ic go"><use href="#i-go"/></svg></span></span></a>
   </nav>
 </div></section>
 
@@ -583,10 +588,10 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
     <p>Flex, stickers, cards and notices printed on proper machines and checked before they leave the shop.</p>
   </div>
   <div class="gal">
-    <figure><img src="img/roll.webp" srcset="img/roll.webp 800w, img/roll@2x.webp 1600w" sizes="(max-width:900px) 50vw, 300px" alt="Wide flex roll printing on a large-format machine" width="800" height="600" loading="lazy" decoding="async"><figcaption>Large-format flex<small>Big sizes printed in one piece</small></figcaption></figure>
-    <figure><img src="img/colour.webp" srcset="img/colour.webp 800w, img/colour@2x.webp 1600w" sizes="(max-width:900px) 50vw, 300px" alt="Colour chart checked under a magnifier" width="800" height="600" loading="lazy" decoding="async"><figcaption>Colour checked<small>Bright, true colours on every job</small></figcaption></figure>
-    <figure><img src="img/press.webp" srcset="img/press.webp 800w, img/press@2x.webp 1600w" sizes="(max-width:900px) 50vw, 300px" alt="Printing press for notices and posters" width="800" height="600" loading="lazy" decoding="async"><figcaption>Notices in bulk<small>1,000 sheets, single or multicolour</small></figcaption></figure>
-    <figure><img src="img/outdoor.webp" srcset="img/outdoor.webp 800w, img/outdoor@2x.webp 1600w" sizes="(max-width:900px) 50vw, 300px" alt="Outdoor hoarding board ready for a flex" width="800" height="600" loading="lazy" decoding="async"><figcaption>Ready for outdoors<small>Hoardings, shop boards and banners</small></figcaption></figure>
+    <figure><img data-photo="roll" src="img/roll.webp" srcset="img/roll.webp 800w, img/roll@2x.webp 1600w" sizes="(max-width:900px) 50vw, 300px" alt="Wide flex roll printing on a large-format machine" width="800" height="600" loading="lazy" decoding="async"><figcaption>Large-format flex<small>Big sizes printed in one piece</small></figcaption></figure>
+    <figure><img data-photo="colour" src="img/colour.webp" srcset="img/colour.webp 800w, img/colour@2x.webp 1600w" sizes="(max-width:900px) 50vw, 300px" alt="Colour chart checked under a magnifier" width="800" height="600" loading="lazy" decoding="async"><figcaption>Colour checked<small>Bright, true colours on every job</small></figcaption></figure>
+    <figure><img data-photo="press" src="img/press.webp" srcset="img/press.webp 800w, img/press@2x.webp 1600w" sizes="(max-width:900px) 50vw, 300px" alt="Printing press for notices and posters" width="800" height="600" loading="lazy" decoding="async"><figcaption>Notices in bulk<small>1,000 sheets, single or multicolour</small></figcaption></figure>
+    <figure><img data-photo="outdoor" src="img/outdoor.webp" srcset="img/outdoor.webp 800w, img/outdoor@2x.webp 1600w" sizes="(max-width:900px) 50vw, 300px" alt="Outdoor hoarding board ready for a flex" width="800" height="600" loading="lazy" decoding="async"><figcaption>Ready for outdoors<small>Hoardings, shop boards and banners</small></figcaption></figure>
   </div>
 </div></section>
 
@@ -620,6 +625,7 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
         <button class="btn btn-p" type="submit">Save password</button>
       </form>
       <p class="msg" id="admmsg">Edit names, sizes, prices or categories below, add or remove items, then tap Save prices.</p>
+      <p class="msg">To change a photo, tap <b>Change photo</b> on any picture in “What we print” or “Print quality”. Photos save straight away.</p>
     </div>
     <div id="list"></div>
   </div></section>
@@ -1141,6 +1147,7 @@ function showAdmin(){
   var on=!!admin;
   document.getElementById("admbar").hidden=!on;
   document.getElementById("list").classList.toggle("adm-on",on);
+  document.body.classList.toggle("adm-photo",on);
   if(on){
     document.getElementById("admwho").textContent="+"+admin.num.slice(0,2)+" "+admin.num.slice(2);
     document.getElementById("admdisc").value=DISC;
@@ -1214,6 +1221,93 @@ if(liveOn()){
   try{var a=JSON.parse(sessionStorage.getItem(AKEY));if(a&&a.token&&(a.exp>Date.now()||a.rt)&&ADMINS.indexOf(a.num)>-1)admin=a}catch(e){}
 }
 
+// Shop photos: admins can replace any of the 8 photos. Each lives in its own Firestore doc (photos/<slot>) as a
+// compressed image; site/photos lists when each was last changed, so visitors only download a photo when it changes.
+var PHOTOS=["flex","led","cards","posters","roll","colour","press","outdoor"], PKEY="brahmaas-photos-v1", pcache={};
+function fsDoc(path){return "https://firestore.googleapis.com/v1/projects/"+FB.project+"/databases/(default)/documents/"+path+"?key="+FB.key}
+function okImg(x){return typeof x==="string"&&x.length<1000000&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(x)}
+function photoEl(slot){return document.querySelector('img[data-photo="'+slot+'"]')}
+function showPhoto(slot,data){
+  var el=photoEl(slot);if(!el)return;
+  if(el.dataset.def==null){el.dataset.def=el.getAttribute("src");el.dataset.defset=el.getAttribute("srcset")||""}
+  if(okImg(data)){el.removeAttribute("srcset");el.src=data}
+  else{if(el.dataset.defset)el.setAttribute("srcset",el.dataset.defset);el.src=el.dataset.def}
+}
+function keepPhotos(){try{localStorage.setItem(PKEY,JSON.stringify(pcache))}catch(e){try{localStorage.removeItem(PKEY)}catch(e2){}}}
+if(liveOn()){try{pcache=JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){pcache={}}PHOTOS.forEach(function(k){if(pcache[k])showPhoto(k,pcache[k].img)})}
+function loadPhotos(){
+  if(!liveOn())return;
+  fetch(fsDoc("site/photos"),{cache:"no-store"}).then(function(r){if(r.status===404)return {};if(!r.ok)throw r.status;return r.json()})
+  .then(function(d){
+    var v=(d.fields&&d.fields.v&&d.fields.v.mapValue&&d.fields.v.mapValue.fields)||{};
+    PHOTOS.forEach(function(k){
+      var ver=v[k]&&v[k].stringValue||"";
+      if(!ver){if(pcache[k]){delete pcache[k];keepPhotos();showPhoto(k,"")}return}
+      if(pcache[k]&&pcache[k].v===ver)return;
+      fetch(fsDoc("photos/"+k),{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.json()})
+      .then(function(p){var img=p.fields&&p.fields.img&&p.fields.img.stringValue||"";if(img&&!okImg(img))return;pcache[k]={v:ver,img:img};keepPhotos();showPhoto(k,img)})
+      .catch(function(){});
+    });
+  }).catch(function(){});
+}
+// Shrink a picked photo in the browser (longest side 1400px, WebP or JPEG) so it fits in one Firestore doc.
+function shrinkPhoto(file){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),im=new Image();
+    im.onerror=function(){URL.revokeObjectURL(url);rej("bad")};
+    im.onload=function(){
+      var W=im.naturalWidth,H=im.naturalHeight,s=Math.min(1,1400/Math.max(W,H)),q=.82,out="",c=document.createElement("canvas");
+      for(var t=0;t<10;t++){
+        c.width=Math.max(1,Math.round(W*s));c.height=Math.max(1,Math.round(H*s));
+        var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+        out=c.toDataURL("image/webp",q);if(!/^data:image\/webp/.test(out))out=c.toDataURL("image/jpeg",q);
+        if(out.length<600000)break;
+        if(q>.6)q-=.1;else s*=.8;
+      }
+      URL.revokeObjectURL(url);
+      okImg(out)?res(out):rej("big");
+    };
+    im.src=url;
+  });
+}
+function savePhoto(slot,img,st){
+  var at=new Date().toISOString();
+  st.textContent=img?"Uploading…":"Putting back…";
+  return withToken().then(function(tok){
+    var h={"Content-Type":"application/json","Authorization":"Bearer "+tok};
+    return fetch(fsDoc("photos/"+slot),{method:"PATCH",headers:h,body:JSON.stringify({fields:{img:{stringValue:img},at:{timestampValue:at}}})})
+    .then(function(r){if(!r.ok)throw r.status;return r.json()})
+    .then(function(j){
+      var ver=j.updateTime||at,f={};f[slot]={stringValue:ver};
+      return fetch(fsDoc("site/photos")+"&updateMask.fieldPaths=v."+slot,{method:"PATCH",headers:h,body:JSON.stringify({fields:{v:{mapValue:{fields:f}}}})})
+      .then(function(r){if(!r.ok)throw r.status;pcache[slot]={v:ver,img:img};keepPhotos();showPhoto(slot,img);st.textContent=img?"Photo changed ✓":"Original photo back ✓"});
+    });
+  }).catch(function(c){
+    if(c==="expired"){relogin();st.textContent="Log in again, then pick the photo again.";return}
+    st.textContent=c===401||c===403?"Not allowed. Log out and log in again.":"Could not save. Check the internet and try again.";
+  });
+}
+var pfile=document.createElement("input"),pslot=null;
+pfile.type="file";pfile.accept="image/*";pfile.hidden=true;document.body.appendChild(pfile);
+pfile.onchange=function(){
+  var f=pfile.files&&pfile.files[0],slot=pslot,st=document.querySelector('.phedit[data-slot="'+slot+'"] .st');pfile.value="";
+  if(!f||!slot||!st)return;
+  if(!/^image\//.test(f.type)){st.textContent="Pick a photo (JPG, PNG or WebP).";return}
+  st.textContent="Preparing…";
+  shrinkPhoto(f).then(function(img){return savePhoto(slot,img,st)},function(){st.textContent="Could not read that photo. Try another one."});
+};
+PHOTOS.forEach(function(slot){
+  var el=photoEl(slot);if(!el)return;
+  var box=document.createElement("span");box.className="phedit";box.dataset.slot=slot;
+  var ch=document.createElement("button"),rs0=document.createElement("button"),st=document.createElement("span");
+  ch.type=rs0.type="button";ch.textContent="Change photo";rs0.textContent="Original";st.className="st";st.setAttribute("aria-live","polite");
+  function stop(e){e.preventDefault();e.stopPropagation()}
+  ch.onclick=function(e){stop(e);if(!admin)return;pslot=slot;pfile.click()};
+  rs0.onclick=function(e){stop(e);if(!admin)return;if(confirm("Put back the original photo here?"))savePhoto(slot,"",st)};
+  box.onclick=stop;
+  box.appendChild(ch);box.appendChild(rs0);box.appendChild(st);el.parentNode.appendChild(box);
+});
+
 // Compact sticky header: the shop name shrinks into the top bar once the big logo scrolls away.
 var bar=document.getElementById("bar"), tray=document.getElementById("tray"), cartbtn=document.getElementById("cartbtn");
 var lock=document.querySelector(".lock"), wm=document.querySelector(".lock .wm");
@@ -1237,7 +1331,7 @@ setBarH();onScroll();
 
 buildFixed();drawChips();draw();fillMaterials();drawCart();fromPrices();paintShop();
 if(admin)showAdmin();
-loadLive();
+loadLive();loadPhotos();
 if(location.hash==="#admin")openLogin();
 if("serviceWorker" in navigator&&window.isSecureContext&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){
   window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
