@@ -896,6 +896,12 @@ if(liveOn()){
   try{var a=JSON.parse(sessionStorage.getItem(AKEY));if(a&&a.token&&a.exp>Date.now()&&ADMINS.indexOf(a.num)>-1)admin=a}catch(e){}
 }
 
+// Keep the footer (Privacy and Admin links) above the fixed estimate tray, whatever its height.
+var trayEl=document.querySelector(".tray");
+function fitTray(){if(trayEl)document.body.style.paddingBottom=(trayEl.offsetHeight+16)+"px"}
+var drawCartBase=drawCart;drawCart=function(){drawCartBase();fitTray()};
+window.addEventListener("resize",fitTray);window.addEventListener("load",fitTray);
+
 cart["2-0"]=1;cart["0-4"]=1;
 buildFixed();drawChips();draw();fillMaterials();drawCart();fromPrices();
 if(admin)showAdmin();
