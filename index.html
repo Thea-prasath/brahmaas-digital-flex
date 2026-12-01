@@ -108,13 +108,12 @@ a{color:inherit}
 /* ---------- utility ---------- */
 .util{background:var(--ink);color:var(--on-ink-2);position:sticky;top:env(safe-area-inset-top,0px);z-index:40;transition:box-shadow .25s}
 .util.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.util .wrap{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding-block:.45rem;flex-wrap:nowrap;min-height:46px}
+.util .wrap{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding-block:.5rem;flex-wrap:nowrap;min-height:54px}
 .util .r2{margin-left:auto}
-.mini{display:none;align-items:center;gap:.55rem;text-decoration:none;color:#fff;min-width:0}
-.mini img{height:28px;width:auto;display:block}
+.mini{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff;min-width:0}
+.mini img{height:32px;width:auto;display:block}
 .mini span{font-family:var(--dsp);font-weight:700;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
-.util.scrolled .mini{display:inline-flex;animation:fade .3s ease both}
-.util.scrolled .l{display:none}
+.util .wrap .l{display:none}
 .cartbtn{display:inline-flex;align-items:center;gap:.45rem;flex:0 0 auto;font-family:var(--ui);font-weight:600;font-size:.88rem;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:.32rem .75rem .32rem .6rem;cursor:pointer;transition:background .2s}
 .cartbtn:hover,.cartbtn[aria-expanded=true]{background:rgba(255,255,255,.16)}
 .cartbtn .ic{color:#fff}
@@ -122,7 +121,7 @@ a{color:inherit}
 .cb-t{font-family:var(--num);font-variant-numeric:tabular-nums}
 .cartbtn.bump{animation:bump .45s ease}
 @keyframes bump{40%{transform:scale(1.14)}}
-@media (max-width:560px){.util .wrap .l{display:none}.util .mini span{display:none}.util .wrap{gap:.6rem}.cb-t{display:none}}
+@media (max-width:560px){.mini img{height:28px}.util .mini span{display:none}.util .wrap{gap:.6rem}.cb-t{display:none}}
 .util b{white-space:nowrap}
 .util .l,.util .r2{display:inline-flex;align-items:center;gap:.5rem}
 .util .ic{color:var(--c1)}
