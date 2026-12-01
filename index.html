@@ -413,7 +413,13 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
       <span>Admin: <b id="admwho"></b></span>
       <label>Offer discount ₹ <input class="pin" type="number" id="admdisc" min="0" max="100000" step="1"></label>
       <button class="btn btn-p" type="button" id="admsave">Save prices</button>
+      <button class="btn btn-q" type="button" id="admpwbtn">Change password</button>
       <button class="btn btn-q" type="button" id="admout">Log out</button>
+      <form id="admpw" hidden style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;flex-basis:100%">
+        <input class="pin" style="width:14rem" type="password" id="admpw1" autocomplete="new-password" placeholder="New password (8+ characters)" required minlength="8">
+        <input class="pin" style="width:14rem" type="password" id="admpw2" autocomplete="new-password" placeholder="Type it again" required minlength="8">
+        <button class="btn btn-p" type="submit">Save password</button>
+      </form>
       <p class="msg" id="admmsg">Change a price in the Fixed column, then tap Save prices.</p>
     </div>
     <div id="list"></div>
@@ -859,6 +865,24 @@ document.getElementById("admform").onsubmit=function(e){
 document.getElementById("admdisc").oninput=function(){var x=Number(this.value);if(isFinite(x)&&x>=0&&x<=100000){DISC=Math.round(x);draw();fillMaterials();drawCart();fromPrices();admDirty()}};
 function logout(){admin=null;try{sessionStorage.removeItem(AKEY)}catch(e){}location.reload()}
 document.getElementById("admout").onclick=logout;
+document.getElementById("admpwbtn").onclick=function(){var f=document.getElementById("admpw");f.hidden=!f.hidden;if(!f.hidden)document.getElementById("admpw1").focus()};
+document.getElementById("admpw").onsubmit=function(e){
+  e.preventDefault();
+  var a=document.getElementById("admpw1"), b=document.getElementById("admpw2");
+  if(a.value.length<8){admMsg("Password needs at least 8 characters.");return}
+  if(a.value!==b.value){admMsg("The two passwords do not match.");return}
+  if(!admin||Date.now()>admin.exp){admMsg("Login expired. Log out and log in again, then change the password.");return}
+  admMsg("Changing password…");
+  fetch("https://identitytoolkit.googleapis.com/v1/accounts:update?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({idToken:admin.token,password:a.value,returnSecureToken:true})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok)throw (j&&j.error&&j.error.message)||"";return j})})
+  .then(function(j){
+    if(j.idToken){admin.token=j.idToken;admin.exp=Date.now()+((Number(j.expiresIn)||3600)-60)*1000;try{sessionStorage.setItem(AKEY,JSON.stringify(admin))}catch(e){}}
+    a.value="";b.value="";document.getElementById("admpw").hidden=true;
+    admMsg("Password changed. Use the new password next time you log in.");
+  })
+  .catch(function(m){admMsg(/WEAK_PASSWORD/.test(m)?"Password is too weak. Use at least 8 characters.":/TOKEN|CREDENTIAL/.test(m)?"Login expired. Log out and log in again, then change the password.":"Could not change the password. Check the internet and try again.")});
+};
 document.getElementById("admsave").onclick=function(){
   if(!admin||Date.now()>admin.exp){admMsg("Login expired. Log out and log in again.");return}
   var o=snapshot(), btn=this;btn.disabled=true;admMsg("Saving…");
