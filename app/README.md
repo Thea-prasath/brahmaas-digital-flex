@@ -4,12 +4,12 @@ The Play Store app. It packs the website in the website at the repository root i
 so the price list opens instantly and works offline. WhatsApp links open the WhatsApp app.
 
 - Package name: `com.brahmaas.digitalflex`
-- Min Android: 6.0 (API 23) · Target: Android 15 (API 35)
+- Min Android: 6.0 (API 23) · Target: Android 16 (API 36)
 - Permissions: Internet only
 
 ## Build
 
-Needs Node 20+, JDK 21 and the Android SDK (platform 35, build-tools 35).
+Needs Node 20+, JDK 21 and the Android SDK (platform 36, build-tools 36).
 
 ```bash
 npm install
