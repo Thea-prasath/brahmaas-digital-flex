@@ -557,7 +557,7 @@ try{for(var v=1;v<=6;v++)localStorage.removeItem("brahmaas-rates-v"+v)}catch(e){
 var FB={key:"AIzaSyD57qJgRhrek3WV0EGozYdD9d02T1-N7AM",project:"brahmaas-digital-flex"};
 var ADMINS=["917010359186","919159889998"];
 var LIVE="brahmaas-live-v1", AKEY="brahmaas-admin-v1", admin=null;
-function liveOn(){return !!(FB.key&&FB.project)}
+function liveOn(){return !!(FB.key&&FB.project&&window.fetch)}
 function fsUrl(){return "https://firestore.googleapis.com/v1/projects/"+FB.project+"/databases/(default)/documents/site/prices?key="+FB.key}
 function okPrice(v){return typeof v==="number"&&isFinite(v)&&v>=1&&v<=1000000}
 function applyLive(o){
