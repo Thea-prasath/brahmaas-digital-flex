@@ -766,7 +766,7 @@ function cleanData(arr){
   if(!Array.isArray(arr)||arr.length!==DATA.length)return null;
   var out=[];
   for(var ci=0;ci<arr.length;ci++){
-    var g=arr[ci];if(!g||!Array.isArray(g.items)||g.items.length>80)return null;
+    var g=arr[ci];if(!g||!Array.isArray(g.items)||g.items.length>80||!g.items.length)return null;
     var items=[];
     for(var i=0;i<g.items.length;i++){
       var it=g.items[i]||{},n=cleanText(it.n,60),pr=Number(it.p);
@@ -1103,9 +1103,34 @@ function redraw(){pruneCart();buildFixed();drawChips();draw();fillMaterials();dr
 function loadLive(){
   if(!liveOn())return;
   fetch(fsUrl(),{cache:"no-store"}).then(function(r){if(r.status===404)return null;if(!r.ok)throw r.status;return r.json()})
-  .then(function(d){if(!d||dirty)return;var o=fromDoc(d);if(applyLive(o)){keepLive(snapshot());redraw()}})
+  .then(function(d){
+    if(dirty)return;
+    if(!d){baseTime=null;return}
+    var o=fromDoc(d),held=cartNames();
+    if(applyLive(o)){baseTime=d.updateTime||undefined;restoreCart(held);keepLive(snapshot());redraw()}
+  })
   .catch(function(){});
 }
+// Cart entries point at item positions; carry them over by name when the list changes under them.
+function cartNames(){var h=[];Object.keys(cart).forEach(function(k){var a=k.split("-").map(Number),it=DATA[a[0]]&&DATA[a[0]].items[a[1]];if(it)h.push({ci:a[0],n:it.n,q:cart[k]})});return h}
+function restoreCart(h){
+  var nc={};h.forEach(function(x){var g=DATA[x.ci];if(!g)return;for(var i=0;i<g.items.length;i++)if(g.items[i].n===x.n){nc[x.ci+"-"+i]=x.q;return}});
+  cart=nc;
+}
+// When the shown prices were last saved (undefined: not known). Saving checks it, so one admin cannot wipe out another's newer changes.
+var baseTime;
+function saveAdm(){try{sessionStorage.setItem(AKEY,JSON.stringify(admin))}catch(e){}}
+function setTok(tok,rt,secs){admin.token=tok;if(rt)admin.rt=rt;admin.exp=Date.now()+((Number(secs)||3600)-60)*1000;saveAdm()}
+// The login token lasts an hour; renew it quietly so a long editing session is not lost.
+function withToken(){
+  if(admin&&Date.now()<admin.exp)return Promise.resolve(admin.token);
+  if(!admin||!admin.rt)return Promise.reject("expired");
+  return fetch("https://securetoken.googleapis.com/v1/token?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},
+    body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(admin.rt)})
+  .then(function(r){if(!r.ok)throw (r.status>=400&&r.status<500)?"expired":"net";return r.json()})
+  .then(function(j){setTok(j.id_token,j.refresh_token,j.expires_in);return admin.token});
+}
+function relogin(){admMsg("Login expired. Log in again — your changes are kept.");aerr.textContent="";document.getElementById("anum").value=admin?admin.num.slice(2):"";admov.hidden=false;document.getElementById("apw").focus()}
 
 var admov=document.getElementById("admov"), aerr=document.getElementById("aerr");
 function admMsg(t){document.getElementById("admmsg").textContent=t}
@@ -1135,16 +1160,16 @@ document.getElementById("admform").onsubmit=function(e){
     body:JSON.stringify({email:n+"@admin.brammahsdigital.com",password:pw,returnSecureToken:true})})
   .then(function(r){if(!r.ok)throw "Wrong number or password.";return r.json()})
   .then(function(j){
-    admin={num:n,token:j.idToken,exp:Date.now()+((Number(j.expiresIn)||3600)-60)*1000};
-    try{sessionStorage.setItem(AKEY,JSON.stringify(admin))}catch(e){}
+    admin={num:n};setTok(j.idToken,j.refreshToken,j.expiresIn);
     document.getElementById("apw").value="";aerr.textContent="";admov.hidden=true;
-    showAdmin();document.getElementById("rates").scrollIntoView({behavior:"smooth"});
+    showAdmin();if(dirty)admMsg("Logged in. Tap Save prices to save your changes.");else document.getElementById("rates").scrollIntoView({behavior:"smooth"});
   })
   .catch(function(m){aerr.textContent=typeof m==="string"?m:"Could not reach the server. Check the internet and try again."})
   .then(function(){go.disabled=false});
 };
 document.getElementById("admdisc").oninput=function(){var x=Number(this.value);if(isFinite(x)&&x>=0&&x<=100000){DISC=Math.round(x);draw();fillMaterials();drawCart();fromPrices();paintShop();admDirty()}};
 document.getElementById("admphone").oninput=function(){var d=cleanPhone(this.value);if(d){WA=d;paintShop();admDirty()}else admMsg("Enter a 10-digit mobile number.")};
+window.addEventListener("beforeunload",function(e){if(admin&&dirty){e.preventDefault();e.returnValue=""}});
 function logout(){admin=null;try{sessionStorage.removeItem(AKEY)}catch(e){}location.reload()}
 document.getElementById("admout").onclick=logout;
 document.getElementById("admpwbtn").onclick=function(){var f=document.getElementById("admpw");f.hidden=!f.hidden;if(!f.hidden)document.getElementById("admpw1").focus()};
@@ -1153,32 +1178,40 @@ document.getElementById("admpw").onsubmit=function(e){
   var a=document.getElementById("admpw1"), b=document.getElementById("admpw2");
   if(a.value.length<8){admMsg("Password needs at least 8 characters.");return}
   if(a.value!==b.value){admMsg("The two passwords do not match.");return}
-  if(!admin||Date.now()>admin.exp){admMsg("Login expired. Log out and log in again, then change the password.");return}
+  if(!admin)return;
   admMsg("Changing password…");
-  fetch("https://identitytoolkit.googleapis.com/v1/accounts:update?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({idToken:admin.token,password:a.value,returnSecureToken:true})})
+  withToken().then(function(tok){return fetch("https://identitytoolkit.googleapis.com/v1/accounts:update?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({idToken:tok,password:a.value,returnSecureToken:true})})})
   .then(function(r){return r.json().then(function(j){if(!r.ok)throw (j&&j.error&&j.error.message)||"";return j})})
   .then(function(j){
-    if(j.idToken){admin.token=j.idToken;admin.exp=Date.now()+((Number(j.expiresIn)||3600)-60)*1000;try{sessionStorage.setItem(AKEY,JSON.stringify(admin))}catch(e){}}
+    if(j.idToken)setTok(j.idToken,j.refreshToken,j.expiresIn);
     a.value="";b.value="";document.getElementById("admpw").hidden=true;
     admMsg("Password changed. Use the new password next time you log in.");
   })
-  .catch(function(m){admMsg(/WEAK_PASSWORD/.test(m)?"Password is too weak. Use at least 8 characters.":/TOKEN|CREDENTIAL/.test(m)?"Login expired. Log out and log in again, then change the password.":"Could not change the password. Check the internet and try again.")});
+  .catch(function(m){if(m==="expired"){relogin();return}admMsg(/WEAK_PASSWORD/.test(m)?"Password is too weak. Use at least 8 characters.":/TOKEN|CREDENTIAL/.test(m)?"Login expired. Log out and log in again, then change the password.":"Could not change the password. Check the internet and try again.")});
 };
 document.getElementById("admsave").onclick=function(){
-  if(!admin||Date.now()>admin.exp){admMsg("Login expired. Log out and log in again.");return}
+  if(!admin)return;
   var o=snapshot(), btn=this;
-  if(!cleanData(o.data)){admMsg("Every item needs a name and a price between ₹1 and ₹10,00,000. Fix the empty ones, then save.");return}
+  if(!cleanData(o.data)){admMsg("Every category needs at least one item, and every item a name and a price between ₹1 and ₹10,00,000. Fix that, then save.");return}
   o.data=cleanData(o.data);
   btn.disabled=true;admMsg("Saving…");
-  fetch(fsUrl(),{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+admin.token},body:JSON.stringify(toDoc(o))})
-  .then(function(r){if(!r.ok)throw r.status;keepLive(o);dirty=false;admMsg("Saved. Customers on the website and the app now see these prices.")})
-  .catch(function(c){admMsg(c===401||c===403?"Not allowed. Log out and log in again.":"Could not save. Check the internet and try again.")})
+  var url=fsUrl()+(baseTime?"&currentDocument.updateTime="+encodeURIComponent(baseTime):baseTime===null?"&currentDocument.exists=false":"");
+  withToken().then(function(tok){return fetch(url,{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok},body:JSON.stringify(toDoc(o))})})
+  .then(function(r){
+    if(r.ok)return r.json().then(function(j){baseTime=j.updateTime||undefined;keepLive(o);dirty=false;admMsg("Saved. Customers on the website and the app now see these prices.")});
+    return r.text().then(function(t){throw /FAILED_PRECONDITION|ALREADY_EXISTS/.test(t)?"conflict":r.status});
+  })
+  .catch(function(c){
+    if(c==="expired"){relogin();return}
+    admMsg(c==="conflict"?"The other admin saved changes after you opened this page, so nothing was saved. Reload the page to get the latest prices, then make your change again."
+      :c===401||c===403?"Not allowed. Log out and log in again.":"Could not save. Check the internet and try again.");
+  })
   .then(function(){btn.disabled=false});
 };
 if(liveOn()){
   document.getElementById("admlinkwrap").hidden=false;
-  try{var a=JSON.parse(sessionStorage.getItem(AKEY));if(a&&a.token&&a.exp>Date.now()&&ADMINS.indexOf(a.num)>-1)admin=a}catch(e){}
+  try{var a=JSON.parse(sessionStorage.getItem(AKEY));if(a&&a.token&&(a.exp>Date.now()||a.rt)&&ADMINS.indexOf(a.num)>-1)admin=a}catch(e){}
 }
 
 // Compact sticky header: the shop name shrinks into the top bar once the big logo scrolls away.
@@ -1202,7 +1235,6 @@ document.addEventListener("click",function(e){
 document.addEventListener("keydown",function(e){if(e.key==="Escape")openTray(false)});
 setBarH();onScroll();
 
-cart["2-0"]=1;cart["0-4"]=1;pruneCart();
 buildFixed();drawChips();draw();fillMaterials();drawCart();fromPrices();paintShop();
 if(admin)showAdmin();
 loadLive();
