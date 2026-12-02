@@ -1,5 +1,5 @@
 // Offline support: keep the price list working with no signal.
-var CACHE = "brahmaas-v15";
+var CACHE = "brahmaas-v16";
 var CORE = ["./", "index.html", "privacy.html", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-48.png"];
 
