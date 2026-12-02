@@ -1,0 +1,69 @@
+rules_version = '2';
+// Paste into Firebase console > Firestore Database > Rules.
+// Anyone can read the price list; only the two admin numbers can change it.
+// data = the item list as JSON, disc = offer discount, phone = shop WhatsApp number.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /site/prices {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email in [
+          '917010359186@admin.brammahsdigital.com',
+          '919159889998@admin.brammahsdigital.com'
+        ]
+        && request.resource.data.keys().hasOnly(['data', 'disc', 'phone', 'at'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 60000
+        && request.resource.data.disc is int
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 15;
+    }
+    // Shop photos: photos/<slot> holds one compressed image; site/photos says when each was last changed.
+    match /photos/{slot} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email in [
+          '917010359186@admin.brammahsdigital.com',
+          '919159889998@admin.brammahsdigital.com'
+        ]
+        && slot in ['flex', 'led', 'cards', 'posters', 'roll', 'colour', 'press', 'outdoor']
+        && request.resource.data.keys().hasOnly(['img', 'at'])
+        && request.resource.data.img is string
+        && request.resource.data.img.size() < 1000000;
+    }
+    match /site/photos {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email in [
+          '917010359186@admin.brammahsdigital.com',
+          '919159889998@admin.brammahsdigital.com'
+        ]
+        && request.resource.data.keys().hasOnly(['v'])
+        && request.resource.data.v is map
+        && request.resource.data.v.keys().hasOnly(['flex', 'led', 'cards', 'posters', 'roll', 'colour', 'press', 'outdoor']);
+    }
+    // Satisfied clients: one doc per client, name plus an optional small photo.
+    match /clients/{id} {
+      allow read: if true;
+      allow delete: if request.auth != null
+        && request.auth.token.email in [
+          '917010359186@admin.brammahsdigital.com',
+          '919159889998@admin.brammahsdigital.com'
+        ];
+      allow create, update: if request.auth != null
+        && request.auth.token.email in [
+          '917010359186@admin.brammahsdigital.com',
+          '919159889998@admin.brammahsdigital.com'
+        ]
+        && request.resource.data.keys().hasOnly(['n', 'img', 'at'])
+        && request.resource.data.n is string
+        && request.resource.data.n.size() > 0
+        && request.resource.data.n.size() <= 60
+        && request.resource.data.img is string
+        && request.resource.data.img.size() < 300000;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

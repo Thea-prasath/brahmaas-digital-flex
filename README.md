@@ -1,6 +1,6 @@
-# Brahmaas Digital Flex
+# Brammahs Digital Flex
 
-Price list website and Android app for Brahmaas Digital Flex, 166 Mahendran Tower, 5 Corner,
+Price list website and Android app for Brammahs Digital Flex, 166 Mahendran Tower, 5 Corner,
 Dharapuram – 638656. Phone / WhatsApp +91 70103 59186.
 
 | Folder | What it is |

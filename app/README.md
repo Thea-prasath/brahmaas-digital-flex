@@ -1,15 +1,15 @@
-# Brahmaas Digital Flex – Android app
+# Brammahs Digital Flex – Android app
 
 The Play Store app. It packs the website in the website at the repository root into an Android app (Capacitor 7),
 so the price list opens instantly and works offline. WhatsApp links open the WhatsApp app.
 
 - Package name: `com.brahmaas.digitalflex`
-- Min Android: 6.0 (API 23) · Target: Android 15 (API 35)
+- Min Android: 6.0 (API 23) · Target: Android 16 (API 36)
 - Permissions: Internet only
 
 ## Build
 
-Needs Node 20+, JDK 21 and the Android SDK (platform 35, build-tools 35).
+Needs Node 20+, JDK 21 and the Android SDK (platform 36, build-tools 36).
 
 ```bash
 npm install
@@ -42,7 +42,7 @@ app-signing key, so if the upload key is ever lost it can be reset from Play Con
 1. Create a Google Play Developer account at https://play.google.com/console (one-time US$25).
    New personal accounts must run a closed test with at least 12 testers for 14 days before
    production; an organisation account (needs a D-U-N-S number) skips that.
-2. **Create app** → name "Brahmaas Digital Flex", App, Free.
+2. **Create app** → name "Brammahs Digital Flex", App, Free.
 3. Fill **App content**: privacy policy URL, ads (none), data safety, content rating, target
    audience – answers are in `store/listing.md`.
 4. **Main store listing**: text and graphics from `store/`.

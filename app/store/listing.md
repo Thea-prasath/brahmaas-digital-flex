@@ -1,12 +1,12 @@
-# Play Store listing – Brahmaas Digital Flex
+# Play Store listing – Brammahs Digital Flex
 
-**App name (30 chars max):** Brahmaas Digital Flex
+**App name (30 chars max):** Brammahs Digital Flex
 
 **Short description (80 chars max):**
 Flex, LED board, sticker & visiting card price list. Order on WhatsApp.
 
 **Full description:**
-Brahmaas Digital Flex, Dharapuram – our full 2026 price list in your pocket.
+Brammahs Digital Flex, Dharapuram – our full 2026 price list in your pocket.
 
 • Flex in 15 fixed sizes, from 3 × 2 ft up to 20 × 10 ft
 • Star flex, backlit, LED board, vinyl sticker and banner, priced per square foot
