@@ -42,6 +42,26 @@ service cloud.firestore {
         && request.resource.data.v is map
         && request.resource.data.v.keys().hasOnly(['flex', 'led', 'cards', 'posters', 'roll', 'colour', 'press', 'outdoor']);
     }
+    // Satisfied clients: one doc per client, name plus an optional small photo.
+    match /clients/{id} {
+      allow read: if true;
+      allow delete: if request.auth != null
+        && request.auth.token.email in [
+          '917010359186@admin.brammahsdigital.com',
+          '919159889998@admin.brammahsdigital.com'
+        ];
+      allow create, update: if request.auth != null
+        && request.auth.token.email in [
+          '917010359186@admin.brammahsdigital.com',
+          '919159889998@admin.brammahsdigital.com'
+        ]
+        && request.resource.data.keys().hasOnly(['n', 'img', 'at'])
+        && request.resource.data.n is string
+        && request.resource.data.n.size() > 0
+        && request.resource.data.n.size() <= 60
+        && request.resource.data.img is string
+        && request.resource.data.img.size() < 300000;
+    }
     match /{document=**} {
       allow read, write: if false;
     }
