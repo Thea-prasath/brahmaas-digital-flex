@@ -2,7 +2,7 @@
   "name": "brahmaas-digital-flex-app",
   "private": true,
   "version": "1.0.0",
-  "description": "Android (Play Store) build of the Brahmaas Digital Flex price list",
+  "description": "Android (Play Store) build of the Brammahs Digital Flex price list",
   "scripts": {
     "copy-web": "rm -rf www && mkdir -p www && cp -r ../index.html ../privacy.html ../sw.js ../manifest.webmanifest ../icons ../img www/",
     "sync": "npm run copy-web && npx cap sync android",

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Brahmaas Digital Flex</string>
-    <string name="title_activity_main">Brahmaas Digital Flex</string>
+    <string name="app_name">Brammahs Digital Flex</string>
+    <string name="title_activity_main">Brammahs Digital Flex</string>
     <string name="package_name">com.brahmaas.digitalflex</string>
     <string name="custom_url_scheme">com.brahmaas.digitalflex</string>
 </resources>
