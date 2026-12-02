@@ -163,7 +163,8 @@ body.ta .kick,body.ta .since,body.ta dt,body.ta .fig span,body.ta th{letter-spac
 .clis{list-style:none;margin:0;padding:1.2rem;display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
 .clis li{position:relative;display:flex;flex-direction:column;align-items:center;gap:.55rem;text-align:center;font-weight:600;font-size:.9rem;animation:fade .35s ease both}
 .clis .av{width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--sunk);border:3px solid var(--accent-soft);display:grid;place-items:center;font:700 1.9rem/1 var(--dsp);color:var(--accent)}
-.clis .more .av{background:linear-gradient(135deg,#1d8fa8,#1d4e89);color:#fff;border-color:transparent;font-size:1.5rem}
+.clis .more .av{background:linear-gradient(135deg,#ffd166,#f5a524);color:#1a1205;border-color:transparent;font-size:1.5rem;box-shadow:0 8px 22px rgba(245,165,36,.4)}
+.clis .more>span:last-child{color:#f5a524;font-weight:700}
 .clis .rm{position:absolute;top:0;right:calc(50% - 56px);width:28px;height:28px;border-radius:50%;border:0;background:#c0392b;color:#fff;font-size:1rem;line-height:1;cursor:pointer}
 .clis .note{grid-column:1/-1;color:var(--fg-2);font-weight:500}
 .cliadd{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:1rem 1.2rem;border-top:1px solid var(--line);background:var(--accent-soft)}
@@ -186,6 +187,11 @@ body.ta .kick,body.ta .since,body.ta dt,body.ta .fig span,body.ta th{letter-spac
 .btn-p:hover{box-shadow:0 12px 28px rgba(29,78,137,.45)}
 .btn-g{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.22)}
 .btn-g:hover{background:rgba(255,255,255,.12)}
+.btn-gold{position:relative;background:linear-gradient(135deg,#ffd166,#f5a524);color:#1a1205;font-weight:700;box-shadow:0 8px 24px rgba(245,165,36,.4);animation:goldpulse 2.4s ease-in-out infinite}
+.btn-gold:hover{box-shadow:0 12px 30px rgba(245,165,36,.55)}
+.btn-gold .k{background:#1a1205;color:#ffd166;border-radius:99px;padding:.12rem .5rem;font-size:.78rem;font-family:var(--num)}
+@keyframes goldpulse{0%,100%{box-shadow:0 8px 24px rgba(245,165,36,.4),0 0 0 0 rgba(255,209,102,.55)}60%{box-shadow:0 8px 24px rgba(245,165,36,.4),0 0 0 10px rgba(255,209,102,0)}}
+@media (prefers-reduced-motion:reduce){.btn-gold{animation:none}}
 .btn-wa{background:#1fa855;color:#fff;box-shadow:0 8px 22px rgba(31,168,85,.3)}
 .btn-wa:hover{background:#18924a}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:2.2rem}
@@ -446,7 +452,7 @@ footer img{width:56px;height:56px;border-radius:50%;margin-bottom:.7rem}
         <a class="btn btn-p" href="#rates"><svg class="ic"><use href="#i-tag"/></svg> View price list</a>
         <button class="btn btn-wa" type="button" id="waTop"><svg class="ic"><use href="#i-chat"/></svg> Order on WhatsApp</button>
         <a class="btn btn-g" href="#visit"><svg class="ic"><use href="#i-pin"/></svg> Shop address</a>
-        <button class="btn btn-g" type="button" id="clibtn" aria-haspopup="dialog"><svg class="ic"><use href="#i-users"/></svg> Our Satisfied Clients</button>
+        <button class="btn btn-gold" type="button" id="clibtn" aria-haspopup="dialog"><svg class="ic"><use href="#i-users"/></svg> Our Satisfied Clients <span class="k">1000+</span></button>
       </div>
       <div class="figs r" style="animation-delay:.38s">
         <div class="fig"><svg class="ic"><use href="#i-flex"/></svg><b id="figA">₹30</b><span>Banner / sq ft</span></div>
